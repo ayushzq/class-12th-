@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thermodynamics 130 Master MCQs — Class 11</title>
+  <style>
+    :root {
+      --bg: #070709;
+      --card: #111115;
+      --card-2: #18181f;
+      --border: #262631;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.15);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.15);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 14px 12px 60px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      font-weight: 600;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 6px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 6px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .stat-lbl {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-sm:hover {
+      border-color: #4b5563;
+    }
+
+    .btn-danger {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 6px;
+      background: var(--card-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #10b981);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .quiz-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 16px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .topic-pill {
+      background: var(--purple-soft);
+      color: #d8b4fe;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .retry-pill {
+      background: var(--amber-soft);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .q-text {
+      font-size: 1.04rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: #ffffff;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.93rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #1f2029;
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: #262630;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: #d1d5db;
+      margin-top: 1px;
+    }
+
+    .opt-btn.correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--green);
+      color: #052e16;
+    }
+
+    .opt-btn.wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .explanation-box {
+      margin-top: 15px;
+      border-radius: 12px;
+      padding: 13px 15px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .explanation-box.show {
+      display: block;
+    }
+
+    .explanation-box.is-correct {
+      background: rgba(16, 185, 129, 0.08);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .explanation-box.is-wrong {
+      background: rgba(239, 68, 68, 0.08);
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .exp-title {
+      font-weight: 700;
+      font-size: 0.93rem;
+      margin-bottom: 5px;
+    }
+
+    .is-correct .exp-title {
+      color: #34d399;
+    }
+
+    .is-wrong .exp-title {
+      color: #f87171;
+    }
+
+    .exp-body {
+      font-size: 0.91rem;
+      color: #e5e7eb;
+    }
+
+    .requeue-note {
+      margin-top: 8px;
+      font-size: 0.81rem;
+      color: #fcd34d;
+      font-weight: 600;
+    }
+
+    .nav-row {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .primary-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 20px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .summary-card {
+      text-align: center;
+      padding: 26px 18px;
+    }
+
+    .summary-card h2 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .summary-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .search-box {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    .list-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .list-q {
+      font-weight: 600;
+      font-size: 0.94rem;
+      margin-bottom: 7px;
+    }
+
+    .list-opts {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      padding-left: 8px;
+    }
+
+    .list-ans {
+      font-size: 0.87rem;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    @media (max-width: 560px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-row">
+        <h1>ऊष्मागतिकी (Thermodynamics) — 130 Master MCQs</h1>
+        <span class="badge">Complete Notes Edition</span>
+      </div>
+      <p class="subtitle">गलत जवाब पर तुरंत व्याख्या (Explanation) मिलेगी और वही सवाल बाद में Randomly दुबारा आएगा।</p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val" id="stat-mastered" style="color: #34d399;">0/130</div>
+          <div class="stat-lbl">सही हुए (Mastered)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="stat-wrong" style="color: #f87171;">0</div>
+          <div class="stat-lbl">गलत (Retry Queue)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="stat-queue" style="color: #93c5fd;">130</div>
+          <div class="stat-lbl">बाकी सवाल</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="stat-acc">0%</div>
+          <div class="stat-lbl">सटीकता (Accuracy)</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-all" onclick="switchMode('all')">सभी 130 MCQs (Random)</button>
+      <button class="tab-btn" id="tab-enthalpy" onclick="switchMode('enthalpy')">Enthalpy के प्रकार (40)</button>
+      <button class="tab-btn" id="tab-bond" onclick="switchMode('bond')">Bond Energy व गणना (25)</button>
+      <button class="tab-btn" id="tab-entropy_prop" onclick="switchMode('entropy_prop')">Entropy व विस्तीर्ण/गहन (25)</button>
+      <button class="tab-btn" id="tab-basic" onclick="switchMode('basic')">Basic, 1st Law व Hess (40)</button>
+      <button class="tab-btn" id="tab-wrong" onclick="switchMode('wrong')">गलत Retry (<span id="wrong-count-tab">0</span>)</button>
+      <button class="tab-btn" id="tab-copy" style="grid-column: 1 / -1;" onclick="switchMode('copy')">सभी 130 प्रश्न-उत्तर देखें व कॉपी करें (Copy All)</button>
+    </div>
+
+    <div id="mcq-section">
+      <div class="toolbar">
+        <button class="btn-sm" onclick="reshuffleCurrent()">सवालों का क्रम बदलें (Shuffle)</button>
+        <button class="btn-sm btn-danger" onclick="resetAllProgress()">पूरा प्रोग्रेस रीसेट करें</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progress-bar"></div>
+      </div>
+
+      <div id="quiz-container"></div>
+    </div>
+
+    <div id="copy-section" style="display: none;"></div>
+  </div>
+
+  <script>
+    const QUESTIONS = [{"id": 1, "cat": "basic", "topic": "ऊष्मा-रसायन परिचय", "q": "भौतिक रसायन की वह शाखा जिसके अंतर्गत रासायनिक अभिक्रियाओं में होने वाले ऊष्मा परिवर्तनों का अध्ययन किया जाता है, क्या कहलाती है?", "options": ["रासायनिक बलगतिकी", "ऊष्मागतिकी या ऊष्मा-रसायन (Thermo-Chemistry)", "वैद्युत रसायन", "पृष्ठ रसायन"], "correct": 1, "exp": "नोट्स की परिभाषा के अनुसार भौतिक रसायन की वह शाखा जिसमें रासायनिक अभिक्रियाओं में होने वाले ऊष्मा परिवर्तनों का अध्ययन किया जाता है, ऊष्मागतिकी या ऊष्मा-रसायन कहलाती है।"}, {"id": 2, "cat": "basic", "topic": "ऊष्माशोषी प्रक्रम", "q": "यदि किसी रासायनिक अभिक्रिया को A + B → C - q के रूप में दर्शाया गया है, तो इसका सही अर्थ क्या है?", "options": ["यह ऊष्माक्षेपी अभिक्रिया है और ΔH ऋणात्मक है", "यह ऊष्माशोषी अभिक्रिया है और ΔH धनात्मक (+ve) है", "अभिक्रिया में ऊष्मा का उत्सर्जन हो रहा है", "अभिक्रिया में ΔH = 0 है"], "correct": 1, "exp": "उत्पाद की ओर (- q) लिखने का अर्थ है कि अभिक्रिया कराने के लिए q ऊष्मा का अवशोषण हुआ है (A + B + q → C)। अतः यह ऊष्माशोषी प्रक्रम है और ΔH = +ve होगा।"}, {"id": 3, "cat": "basic", "topic": "ऊष्माक्षेपी प्रक्रम", "q": "जब 12 ग्राम कार्बन (1 मोल) को वायु के ऑक्सीजन की अत्यधिक मात्रा के साथ जलाया जाता है, तो CO₂ गैस के साथ कितनी ऊष्मा उत्सर्जित होती है?", "options": ["26 kcal", "68.3 kcal", "94.3 kcal (94300 cal)", "180.7 kJ"], "correct": 2, "exp": "नोट्स के अनुसार C + O₂(अत्यधिक) → CO₂ + 94.3 kcal। चूँकि 1 kcal = 1000 cal, इसलिए 94.3 kcal = 94300 cal ऊष्मा उत्सर्जित होती है।"}, {"id": 4, "cat": "basic", "topic": "ऊष्माक्षेपी अभिक्रिया", "q": "बीकर में रखे जल में बिना बुझा चूना (CaO) डालने पर विलयन अत्यधिक गर्म हो जाता है। यह किस प्रकार की अभिक्रिया का उदाहरण है?", "options": ["ऊष्माशोषी अभिक्रिया", "ऊष्माक्षेपी अभिक्रिया", "प्रकाश-रासायनिक अभिक्रिया", "समतापी अभिक्रिया"], "correct": 1, "exp": "बिना बुझे चूने (CaO) को जल में मिलाने पर ऊष्मा बाहर निकलती है जिससे पात्र गर्म हो जाता है, अतः यह ऊष्माक्षेपी (Exothermic) अभिक्रिया है।"}, {"id": 5, "cat": "basic", "topic": "ब्रह्मांड व परिवेश", "q": "ऊष्मागतिकी में निकाय (System) और परिवेश (Surrounding) के बीच सही गणितीय संबंध क्या है?", "options": ["System = Universe + Surrounding", "Surrounding = Universe - System", "Universe = System - Surrounding", "Surrounding = System - Universe"], "correct": 1, "exp": "ब्रह्मांड = निकाय + परिवेश (Universe = System + Surrounding), इसलिए परिवेश = ब्रह्मांड - निकाय (Surrounding = Universe - System) होता है।"}, {"id": 6, "cat": "basic", "topic": "निकाय (System)", "q": "ब्रह्मांड का वह निश्चित भाग या पदार्थ जिसे हम ऊष्मागतिकी अध्ययन के लिए चुनते हैं, क्या कहलाता है?", "options": ["परिवेश (Surrounding)", "परिसीमा (Boundary)", "निकाय या तंत्र (System)", "अवस्था फलन (State Function)"], "correct": 2, "exp": "अध्ययन के लिए चुने गए ब्रह्मांड के निश्चित भाग को निकाय या तंत्र (System) कहते हैं, और इसे छोड़कर शेष भाग परिवेश कहलाता है।"}, {"id": 7, "cat": "basic", "topic": "परिसीमा (Boundary)", "q": "निकाय (System) और परिवेश (Surrounding) को एक-दूसरे से अलग करने वाली वास्तविक या काल्पनिक सतह क्या कहलाती है?", "options": ["समतापी सतह", "परिसीमा (Boundary)", "विलगित सतह", "तापीय साम्य"], "correct": 1, "exp": "वह वास्तविक (Real) या काल्पनिक (Imaginary) सतह जो निकाय और परिवेश को अलग करती है, परिसीमा (Boundary) कहलाती है।"}, {"id": 8, "cat": "basic", "topic": "निकाय के प्रकार", "q": "एक खुले कप या बर्तन में रखी गर्म चाय किस प्रकार के निकाय का उदाहरण है?", "options": ["बंद निकाय (Closed System)", "विलगित निकाय (Isolated System)", "खुला निकाय (Open System)", "रुद्धोष्म निकाय (Adiabatic System)"], "correct": 2, "exp": "खुले बर्तन में रखी चाय से भाप (द्रव्य) और ऊष्मा (ऊर्जा) दोनों परिवेश में जा सकते हैं, इसलिए यह खुला निकाय (Open System) है।"}, {"id": 9, "cat": "basic", "topic": "बंद निकाय", "q": "धातु के एक पूर्णतः बंद बर्तन (सीलबंद डिब्बे) में रखी गर्म कॉफी परिवेश के साथ किसका विनिमय कर सकती है?", "options": ["केवल द्रव्य का, ऊर्जा का नहीं", "केवल ऊर्जा का, द्रव्य का नहीं", "ऊर्जा और द्रव्य दोनों का", "न ऊर्जा का और न ही द्रव्य का"], "correct": 1, "exp": "बंद निकाय (Closed System) अपने परिवेश के साथ केवल ऊर्जा (ऊष्मा) का विनिमय कर सकता है, द्रव्य (Matter) का नहीं।"}, {"id": 10, "cat": "basic", "topic": "विलगित निकाय", "q": "एक अच्छे थर्मस फ्लास्क में रखी गर्म चाय या कॉफी किस प्रकार का निकाय माना जाता है?", "options": ["खुला निकाय", "बंद निकाय", "विलगित निकाय (Isolated System)", "समदाबी निकाय"], "correct": 2, "exp": "थर्मस फ्लास्क अपने परिवेश के साथ न तो ऊर्जा का और न ही द्रव्य का विनिमय करता है, इसलिए यह विलगित निकाय (Isolated System) का उदाहरण है।"}, {"id": 11, "cat": "basic", "topic": "सजीव निकाय", "q": "सभी सजीव प्राणियों (मनुष्य, जीव-जंतु, पौधे) को खुले निकाय (Open System) की आवश्यकता क्यों पड़ती है?", "options": ["क्योंकि उन्हें केवल ऊर्जा का विनिमय करना होता है", "क्योंकि उन्हें जीवित रहने के लिए परिवेश के साथ ऊर्जा और द्रव्य दोनों का विनिमय करना पड़ता है", "क्योंकि उनका ताप सदैव स्थिर रहता है", "क्योंकि वे विलगित होते हैं"], "correct": 1, "exp": "नोट्स के अनुसार सजीवों को श्वसन, भोजन, जल और ऊष्मा के रूप में परिवेश के साथ ऊर्जा तथा द्रव्य दोनों का आदान-प्रदान करना पड़ता है।"}, {"id": 12, "cat": "basic", "topic": "विलगित निकाय उदाहरण", "q": "एक बर्तन में गैस भरकर उसे चारों ओर से पूरी तरह वायुरोधी और ऊष्मारोधी कंबल से ढक दिया गया है। अब कंबल से न ऊष्मा बाहर आती है न द्रव्य—यह किस निकाय को दर्शाता है?", "options": ["खुला निकाय", "बंद निकाय", "विलगित निकाय (Isolated System)", "समतापी निकाय"], "correct": 2, "exp": "ऊर्जा और द्रव्य दोनों का आदान-प्रदान रुक जाने के कारण यह व्यवस्था एक विलगित निकाय (Isolated System) बन जाती है।"}, {"id": 13, "cat": "basic", "topic": "समतापी प्रक्रम", "q": "वह ऊष्मागतिकी प्रक्रम जिसमें संपूर्ण प्रक्रिया के दौरान निकाय का ताप स्थिर (Constant) रहता है, क्या कहलाता है?", "options": ["समदाबी प्रक्रम (Isobaric)", "समतापी प्रक्रम (Isothermal)", "सम-आयतनिक प्रक्रम (Isochoric)", "रुद्धोष्म प्रक्रम (Adiabatic)"], "correct": 1, "exp": "समतापी प्रक्रम (Isothermal process) में निकाय का ताप नियत रहता है, अर्थात् T = स्थिर (dT = 0)।"}, {"id": 14, "cat": "basic", "topic": "समदाबी प्रक्रम", "q": "समदाबी प्रक्रम (Isobaric process) के लिए निम्नलिखित में से कौन-सी गणितीय शर्त सदैव सत्य होती है?", "options": ["dT = 0", "dP = 0", "dV = 0", "dq = 0"], "correct": 1, "exp": "समदाबी प्रक्रम में निकाय का दाब स्थिर रहता है, अर्थात् P = constant या dP = 0।"}, {"id": 15, "cat": "basic", "topic": "सम-आयतनिक प्रक्रम", "q": "यदि किसी गैस को एक दृढ़ और बंद स्टील सिलेंडर में गर्म किया जाए जिसका आयतन बिल्कुल न बदल सके, तो यह कौन-सा प्रक्रम होगा?", "options": ["समतापी प्रक्रम", "समदाबी प्रक्रम", "सम-आयतनिक प्रक्रम (Isochoric process)", "रुद्धोष्म प्रक्रम"], "correct": 2, "exp": "जिस प्रक्रम में निकाय का आयतन स्थिर रहता है (V = constant, dV = 0), उसे सम-आयतनिक प्रक्रम (Isochoric process) कहते हैं।"}, {"id": 16, "cat": "basic", "topic": "रुद्धोष्म प्रक्रम", "q": "किसी प्रक्रम के रुद्धोष्म (Adiabatic) परिस्थितियों में संपन्न होने के लिए अनिवार्य शर्त क्या है?", "options": ["ΔT = 0", "Δw = 0", "Δq = 0 (या dq = 0)", "ΔV = 0"], "correct": 2, "exp": "रुद्धोष्म प्रक्रम में निकाय से न तो ऊष्मा बाहर निकलती है और न ही बाहर से अंदर प्रवेश करती है, इसलिए dq = 0 (या Δq = 0) होता है।"}, {"id": 17, "cat": "basic", "topic": "समतापी बनाम रुद्धोष्म", "q": "समतापी (Isothermal) एवं रुद्धोष्म (Adiabatic) प्रक्रम में मुख्य अंतर क्या है?", "options": ["समतापी में दाब स्थिर रहता है और रुद्धोष्म में आयतन", "समतापी प्रक्रम में निकाय का ताप स्थिर रहता है, परंतु रुद्धोष्म प्रक्रम में ताप बदल सकता है", "दोनों में ऊष्मा का विनिमय शून्य होता है", "समतापी में dV = 0 होता है"], "correct": 1, "exp": "नोट्स के अनुसार समतापी प्रक्रम में निकाय का ताप स्थिर (dT = 0) रहता है, परंतु रुद्धोष्म प्रक्रम में ऐसा नहीं होता (उसमें dq = 0 होता है और ताप बदल सकता है)।"}, {"id": 18, "cat": "basic", "topic": "वक्र (Curves)", "q": "निश्चित (स्थिर) दाब पर किसी गैस के आयतन बनाम तापक्रम का वक्र (Graph) क्या कहलाता है?", "options": ["समतापी वक्र", "समदाबी वक्र", "सम-आयतनिक वक्र", "रुद्धोष्म वक्र"], "correct": 1, "exp": "स्थिर दाब पर खींचे गए वक्र को समदाबी (Isobaric) वक्र कहते हैं।"}, {"id": 19, "cat": "basic", "topic": "ऊष्मा का स्थानांतरण", "q": "जब बर्फ का एक टुकड़ा हमारी हथेली पर रखा जाता है, तो हमें ठंडक महसूस होती है क्योंकि:", "options": ["बर्फ की ठंडक हमारे हाथ में प्रवेश करती है", "बर्फ का ताप हाथ के ताप से कम होने के कारण ऊष्मा हाथ से बर्फ में स्थानांतरित होती है", "हाथ का ताप बर्फ से कम होता है", "बर्फ में कोई ऊष्मा नहीं होती"], "correct": 1, "exp": "ऊष्मा सदैव अधिक ताप (हाथ) से कम ताप (बर्फ) की ओर प्रवाहित होती है। हाथ से ऊष्मा निकलने के कारण ही हमें ठंडक महसूस होती है।"}, {"id": 20, "cat": "basic", "topic": "ताप का मात्रक", "q": "ताप (Temperature) का अंतर्राष्ट्रीय (SI) मात्रक क्या होता है?", "options": ["डिग्री सेल्सियस (°C)", "डिग्री फॉरेनहाइट (°F)", "केल्विन (K)", "रोमर (°R)"], "correct": 2, "exp": "ताप किसी निकाय का वह गुण है जिससे तापीय संतुलन का बोध होता है, और इसका SI मात्रक केल्विन (K) होता है।"}, {"id": 21, "cat": "basic", "topic": "तापीय साम्यावस्था", "q": "विभिन्न ताप वाली दो वस्तुओं को संपर्क में रखने पर ऊष्मा का आदान-प्रदान कब बंद हो जाता है?", "options": ["जब पहली वस्तु की सारी ऊष्मा समाप्त हो जाए", "जब दोनों वस्तुओं का ताप समान हो जाए (तापीय साम्यावस्था)", "जब दोनों वस्तुओं का आयतन समान हो जाए", "जब दोनों वस्तुओं का द्रव्यमान समान हो जाए"], "correct": 1, "exp": "जब दोनों वस्तुओं का ताप समान हो जाता है, तो ऊष्मा का नेट आदान-प्रदान बंद हो जाता है—इस अवस्था को तापीय साम्यावस्था (Thermal Equilibrium) कहते हैं।"}, {"id": 22, "cat": "basic", "topic": "मानव शरीर का ताप", "q": "एक स्वस्थ मनुष्य के शरीर का सामान्य तापमान सेल्सियस और फॉरेनहाइट पैमाने पर क्रमशः कितना होता है?", "options": ["35°C और 96.8°F", "37°C और 98.6°F", "38°C और 100.4°F", "36°C और 97.6°F"], "correct": 1, "exp": "स्वस्थ मनुष्य के शरीर का तापमान सेल्सियस पैमाने पर 37°C तथा फॉरेनहाइट पैमाने पर 98.6°F होता है।"}, {"id": 23, "cat": "basic", "topic": "ताप पैमाने की सीमा", "q": "ताप मापने के चारों पैमानों (सेल्सियस, फॉरेनहाइट, केल्विन, रोमर) में जल के हिमांक से क्वथनांक तक का परास (Range) कौन-सा सही है?", "options": ["°C: 0→100, °F: 32→212, K: 273.15→373.15, °R: 0→80", "°C: 0→100, °F: 0→212, K: 273→373, °R: 0→100", "°C: 32→212, °F: 0→100, K: 0→373, °R: 0→80", "°C: 0→80, °F: 32→212, K: 273→373, °R: 0→100"], "correct": 0, "exp": "नोट्स के अनुसार: सेल्सियस (0→100)°C, फॉरेनहाइट (32→212)°F, केल्विन (273.15→373.15)K, तथा रोमर (0→80)°R।"}, {"id": 24, "cat": "basic", "topic": "ताप रूपांतरण (Numerical)", "q": "यदि किसी निकाय का तापमान 27°C है, तो केल्विन (K) पैमाने पर इसका मान कितना होगा?", "options": ["246 K", "300 K", "273 K", "327 K"], "correct": 1, "exp": "T(K) = t°C + 273 = 27 + 273 = 300 K।"}, {"id": 25, "cat": "basic", "topic": "ताप रूपांतरण (Numerical)", "q": "यदि किसी द्रव का तापमान 20°C है, तो फॉरेनहाइट (°F) पैमाने पर इसका मान क्या होगा?", "options": ["52°F", "68°F", "98.6°F", "72°F"], "correct": 1, "exp": "सूत्र C/5 = (F - 32)/9 से: 20/5 = (F - 32)/9 ⇒ 4 = (F - 32)/9 ⇒ F - 32 = 36 ⇒ F = 68°F।"}, {"id": 26, "cat": "basic", "topic": "ताप रूपांतरण (Numerical)", "q": "किस तापमान पर सेल्सियस (°C) और फॉरेनहाइट (°F) दोनों पैमाने एक समान पाठ्यांक देते हैं?", "options": ["+40°", "-40°", "0°", "-273°"], "correct": 1, "exp": "x/5 = (x - 32)/9 ⇒ 9x = 5x - 160 ⇒ 4x = -160 ⇒ x = -40°।"}, {"id": 27, "cat": "basic", "topic": "शून्यांक नियम", "q": "यदि वस्तु A और वस्तु B अलग-अलग तीसरी वस्तु C के साथ तापीय साम्यावस्था में हैं, तो ऊष्मागतिकी के शून्यांक नियम (Zeroth Law) के अनुसार:", "options": ["A का ताप B से अधिक होगा", "A और B भी आपस में तापीय साम्यावस्था में होंगे (उनका ताप बराबर होगा)", "C का ताप शून्य होगा", "A और B के बीच ऊष्मा का प्रवाह होगा"], "correct": 1, "exp": "शून्यांक नियम के अनुसार यदि A और B तीसरी वस्तु C के साथ तापीय साम्यावस्था में हैं, तो वे दोनों आपस में भी तापीय साम्यावस्था में होंगे।"}, {"id": 28, "cat": "basic", "topic": "आंतरिक ऊर्जा", "q": "किसी पदार्थ या निकाय में संचित कुल ऊर्जा उस निकाय की क्या कहलाती है?", "options": ["गतिज ऊर्जा", "आंतरिक ऊर्जा (Internal Energy)", "एन्ट्रॉपी", "मुक्त ऊर्जा"], "correct": 1, "exp": "किसी पदार्थ या निकाय में संचित कुल ऊर्जा को उसकी आंतरिक ऊर्जा (E या U) कहते हैं, और परिवर्तन ΔE = E₂ - E₁ होता है।"}, {"id": 29, "cat": "basic", "topic": "प्रथम नियम सिद्धांत", "q": "ऊष्मागतिकी का प्रथम नियम वस्तुतः प्रकृति के किस मूलभूत नियम का ही दूसरा रूप है?", "options": ["द्रव्यमान संरक्षण का नियम", "ऊर्जा संरक्षण का नियम (Law of Conservation of Energy)", "स्थिर अनुपात का नियम", "आवोगाद्रो का नियम"], "correct": 1, "exp": "ऊष्मागतिकी का प्रथम नियम वस्तुतः ऊर्जा संरक्षण का नियम ही है—ऊर्जा को न तो उत्पन्न किया जा सकता है और न ही नष्ट किया जा सकता है।"}, {"id": 30, "cat": "basic", "topic": "विलगित निकाय की ऊर्जा", "q": "ऊष्मागतिकी के प्रथम नियम के अनुसार, किसी भौतिक या रासायनिक परिवर्तन के दौरान पूरे ब्रह्मांड (Universe) या किसी विलगित निकाय की कुल ऊर्जा:", "options": ["सदैव घटती है", "सदैव बढ़ती है", "सदैव नियत (संरक्षित) रहती है", "शून्य हो जाती है"], "correct": 2, "exp": "प्रथम नियम के अनुसार किसी भौतिक या रासायनिक परिवर्तन के दौरान ऊर्जा संरक्षित रहती है तथा ब्रह्मांड व विलगित निकाय की ऊर्जा नियत होती है।"}, {"id": 31, "cat": "basic", "topic": "प्रथम नियम व्यंजक", "q": "यदि किसी निकाय की प्रारंभिक आंतरिक ऊर्जा E₁ है, वह q ऊष्मा अवशोषित करता है और बाहरी स्रोत द्वारा उस पर w कार्य किया जाता है, तो अंतिम आंतरिक ऊर्जा E₂ तथा ΔU का सही सूत्र क्या होगा?", "options": ["E₂ = E₁ - q - w तथा ΔU = q - w", "E₂ = E₁ + q + w तथा ΔU = q + w", "E₂ = q + w तथा ΔU = E₁ + q", "E₂ = E₁ + q - w तथा ΔU = w - q"], "correct": 1, "exp": "अंतिम आंतरिक ऊर्जा E₂ = E₁ + q + w ⇒ E₂ - E₁ = q + w ⇒ ΔE = q + w (NCERT के अनुसार ΔU = q + w)।"}, {"id": 32, "cat": "basic", "topic": "चिह्न परिपाटी (Sign Convention)", "q": "ऊष्मा (q) और कार्य (w) की चिह्न परिपाटी के संबंध में कौन-सा युग्म बिल्कुल सही है?", "options": ["निकाय द्वारा ऊष्मा अवशोषण: q = -ve; निकाय पर कार्य: w = -ve", "निकाय द्वारा ऊष्मा अवशोषण: q = +ve; निकाय द्वारा कार्य: w = -ve", "निकाय से ऊष्मा मुक्त होना: q = +ve; निकाय पर कार्य: w = +ve", "निकाय से ऊष्मा मुक्त होना: q = -ve; निकाय द्वारा कार्य: w = +ve"], "correct": 1, "exp": "अवशोषित ऊष्मा q = +ve, मुक्त ऊष्मा q = -ve; निकाय पर कार्य w = +ve, तथा निकाय द्वारा किया गया कार्य w = -ve होता है।"}, {"id": 33, "cat": "basic", "topic": "प्रथम नियम (Numerical)", "q": "एक निकाय 500 J की ऊष्मा अवशोषित करता है तथा परिवेश पर 50 J कार्य करता है, तो निकाय की आंतरिक ऊर्जा में परिवर्तन (ΔE) कितना होगा?", "options": ["+550 J", "+450 J", "-450 J", "-550 J"], "correct": 1, "exp": "q = +500 J (अवशोषित), w = -50 J (निकाय द्वारा कार्य)। ΔE = q + w = 500 - 50 = +450 J।"}, {"id": 34, "cat": "basic", "topic": "प्रथम नियम (Numerical)", "q": "एक निकाय 7 kJ ऊष्मा अवशोषित करता है और 3 kJ कार्य संपादित करता है। इस प्रक्रिया में आंतरिक ऊर्जा में परिवर्तन की गणना करें:", "options": ["10 kJ", "4 kJ", "-4 kJ", "-10 kJ"], "correct": 1, "exp": "q = +7 kJ, w = -3 kJ ⇒ ΔE = 7 - 3 = 4 kJ।"}, {"id": 35, "cat": "basic", "topic": "प्रथम नियम (Numerical)", "q": "एक निकाय पर 5 kJ कार्य संपादित होता है और 1 kJ ऊष्मा परिवेश में स्थानांतरित (मुक्त) हो जाती है। आंतरिक ऊर्जा में परिवर्तन (ΔE) क्या होगा?", "options": ["+6 kJ", "+4 kJ", "-4 kJ", "-6 kJ"], "correct": 1, "exp": "निकाय पर कार्य w = +5 kJ, ऊष्मा मुक्त q = -1 kJ ⇒ ΔE = q + w = -1 + 5 = +4 kJ।"}, {"id": 36, "cat": "basic", "topic": "प्रथम नियम (Numerical)", "q": "एक निकाय 200 J कार्य करता है तथा उसी समय 150 J की ऊष्मा अवशोषित करता है। आंतरिक ऊर्जा में परिवर्तन (ΔE) कितना होगा?", "options": ["+350 J", "-350 J", "-50 J", "+50 J"], "correct": 2, "exp": "निकाय द्वारा कार्य w = -200 J, अवशोषित ऊष्मा q = +150 J ⇒ ΔE = 150 - 200 = -50 J।"}, {"id": 37, "cat": "basic", "topic": "प्रथम नियम (Numerical)", "q": "निकाय पर 200 J का कार्य किया जाता है तथा उसी समय 140 J ऊष्मा उत्पन्न (मुक्त) होती है। आंतरिक ऊर्जा में परिवर्तन कितना होगा?", "options": ["+340 J", "+60 J", "-60 J", "-340 J"], "correct": 1, "exp": "निकाय पर कार्य w = +200 J, उत्पन्न/मुक्त ऊष्मा q = -140 J ⇒ ΔE = -140 + 200 = +60 J।"}, {"id": 38, "cat": "basic", "topic": "हेस का नियम", "q": "हेस के स्थिर ऊष्मा संकलन नियम (Hess's Law of Constant Heat Summation) के अनुसार किसी पूर्ण रासायनिक या भौतिक परिवर्तन में उत्पन्न या अवशोषित कुल ऊष्मा की मात्रा:", "options": ["अभिक्रिया के पदों (Steps) की संख्या बढ़ने पर बढ़ जाती है", "एक ही पद में कराने पर अधिक होती है", "सदैव समान (Equal) रहती है, चाहे परिवर्तन एक पद में हो या अनेक पदों में", "उत्प्रेरक डालने पर बदल जाती है"], "correct": 2, "exp": "हेस के नियम के अनुसार किसी पूर्ण रासायनिक या भौतिक परिवर्तन में उत्पन्न या अवशोषित ऊष्मा की कुल मात्रा सदैव समान होती है, चाहे वह परिवर्तन किसी भी तरीके या कितने ही पदों में कराया जाए।"}, {"id": 39, "cat": "basic", "topic": "हेस का नियम सत्यापन", "q": "हेस के नियम के प्रायोगिक सत्यापन में कार्बन को कम ऑक्सीजन में जलाकर CO बनाने पर 26 kcal ऊष्मा निकलती है, और CO को आगे जलाकर CO₂ बनाने पर 68.3 kcal ऊष्मा निकलती है। दोनों का योग (94.3 kcal) किसके बराबर होता है?", "options": ["कार्बन के सीधे अधिक ऑक्सीजन में जलकर CO₂ बनने की ऊष्मा के", "CO के विघटन की ऊष्मा के", "ऑक्सीजन के द्रवण की ऊष्मा के", "शून्य के"], "correct": 0, "exp": "पहली विधि में C + O₂(अधिक) → CO₂ + 94.3 kcal, तथा दूसरी विधि में 26 + 68.3 = 94.3 kcal—दोनों बराबर हैं, जो हेस के नियम को प्रमाणित करता है।"}, {"id": 40, "cat": "basic", "topic": "ऊष्मा-रासायनिक समीकरण", "q": "एक सही ऊष्मा-रासायनिक समीकरण (Thermochemical Equation) लिखने के लिए किन तीन बातों का होना आवश्यक है?", "options": ["समीकरण संतुलित हो, भौतिक अवस्थाएँ (s, l, g, aq) लिखी हों, तथा पदार्थों की मात्रा के अनुरूप ΔH व्यक्त हो", "केवल अभिकारकों के नाम लिखे हों", "ताप सदैव 0°C हो", "समीकरण असंतुलित हो तो भी चलेगा"], "correct": 0, "exp": "नोट्स के अनुसार ऊष्मा-रासायनिक समीकरण में: (i) समीकरण संतुलित होना चाहिए, (ii) भौतिक अवस्थाएँ (s, l, g, aq) व्यक्त होनी चाहिए, और (iii) मात्रा के अनुरूप ΔH लिखा होना चाहिए।"}, {"id": 41, "cat": "enthalpy", "topic": "अभिक्रिया की एन्थैल्पी", "q": "मानक अवस्थाओं (25°C या 298 K तथा 1 atm दाब) में किसी संतुलित रासायनिक समीकरण द्वारा निर्देशित अभिकारकों की मात्राओं के पूर्ण होने पर जितनी ऊष्मा उत्सर्जित या अवशोषित होती है, उसे क्या कहते हैं?", "options": ["अभिक्रिया की एन्थैल्पी (Enthalpy of Reaction)", "अभिक्रिया की एन्ट्रॉपी", "आंतरिक ऊर्जा", "विशिष्ट ऊष्मा"], "correct": 0, "exp": "मानक अवस्थाओं (25°C या 298 K व 1 atm) में संतुलित समीकरण के अनुसार अभिक्रिया के पूर्ण होने पर उत्सर्जित या अवशोषित ऊष्मा को अभिक्रिया की एन्थैल्पी कहते हैं।"}, {"id": 42, "cat": "enthalpy", "topic": "अभिक्रिया की एन्थैल्पी", "q": "समीकरण N₂(g) + O₂(g) → 2NO(g), ΔH = +180.7 kJ क्या दर्शाता है?", "options": ["14 g N₂ और 16 g O₂ के संयोग से 180.7 kJ ऊष्मा निकलती है", "1 मोल N₂ (28 g) और 1 मोल O₂ (32 g) के पूर्ण संयोग पर 180.7 kJ ऊष्मा अवशोषित होती है", "यह एक ऊष्माक्षेपी अभिक्रिया है", "1 मोल NO बनने में 180.7 kJ ऊष्मा अवशोषित होती है"], "correct": 1, "exp": "यह समीकरण बताता है कि 1 मोल N₂ गैस (28 g) और 1 मोल O₂ गैस (32 g) के पूर्ण संयोग पर 180.7 kJ ऊष्मा अवशोषित होती है (ऊष्माशोषी अभिक्रिया)।"}, {"id": 43, "cat": "enthalpy", "topic": "दिशा परिवर्तन का प्रभाव", "q": "यदि किसी ऊष्मा-रासायनिक अभिक्रिया की दिशा को उलट (Reverse) दिया जाए, तो ΔH के मान पर क्या प्रभाव पड़ता है?", "options": ["ΔH का मान दोगुना हो जाता है", "ΔH का चिह्न बदल जाता है (+ से - या - से +)", "ΔH शून्य हो जाता है", "ΔH में कोई परिवर्तन नहीं होता"], "correct": 1, "exp": "यदि अभिक्रिया की दिशा बदल दी जाए तो ΔH का आंकिक मान वही रहता है, केवल उसका चिह्न (+ या -) बदल जाता है।"}, {"id": 44, "cat": "enthalpy", "topic": "गुणांक परिवर्तन का प्रभाव", "q": "समीकरण H₂(g) + I₂(g) + 52.5 kJ → 2HI(g) को 2 से भाग देकर ½H₂(g) + ½I₂(g) → HI(g) लिखने पर अवशोषित ऊष्मा कितनी हो जाएगी?", "options": ["52.5 kJ", "105.0 kJ", "26.25 kJ", "-26.25 kJ"], "correct": 2, "exp": "समीकरण में पदार्थों की मात्रा (मोल) आधी करने पर ऊष्मा परिवर्तन (ΔH) भी आधा (52.5 / 2 = +26.25 kJ) हो जाता है।"}, {"id": 45, "cat": "enthalpy", "topic": "ऊष्मा-रासायनिक समीकरण", "q": "समीकरण N₂(g) + 2O₂(g) + 67.9 kJ → 2NO₂(g) में ΔH का मान चिह्न सहित क्या होगा?", "options": ["-67.9 kJ", "+67.9 kJ", "+33.95 kJ", "-33.95 kJ"], "correct": 1, "exp": "अभिकारकों की तरफ +67.9 kJ लिखा है, अर्थात् ऊष्मा अवशोषित हो रही है। अतः ΔH = +67.9 kJ होगा।"}, {"id": 46, "cat": "enthalpy", "topic": "दहन की एन्थैल्पी", "q": "किसी पदार्थ के कितने मोल के वायु या ऑक्सीजन में पूर्णतः जलने पर उत्सर्जित ऊष्मा को 'दहन की एन्थैल्पी' (Enthalpy of Combustion) कहते हैं?", "options": ["1 ग्राम", "1 मोल", "10 मोल", "1 लीटर"], "correct": 1, "exp": "किसी पदार्थ के 1 मोल के वायु या ऑक्सीजन में पूर्णतः जलने पर जितनी ऊष्मा उत्सर्जित होती है, उसे दहन की एन्थैल्पी कहते हैं।"}, {"id": 47, "cat": "enthalpy", "topic": "दहन की एन्थैल्पी (Numerical)", "q": "1 मोल मेथेन (CH₄, 16 ग्राम) के ऑक्सीजन में पूर्ण दहन पर 87.8 kJ ऊष्मा उत्सर्जित होती है। मेथेन की दहन की एन्थैल्पी (ΔHc) चिह्न सहित कितनी होगी?", "options": ["+87.8 kJ/mol", "-87.8 kJ/mol", "-43.9 kJ/mol", "+175.6 kJ/mol"], "correct": 1, "exp": "चूँकि दहन में 87.8 kJ ऊष्मा उत्सर्जित होती है, इसलिए CH₄ की दहन एन्थैल्पी ΔHc = -87.8 kJ mol⁻¹ होगी।"}, {"id": 48, "cat": "enthalpy", "topic": "दहन की एन्थैल्पी (Numerical)", "q": "यदि 1 मोल मेथेन (CH₄) के पूर्ण दहन से 87.8 kJ ऊष्मा निकलती है, तो 32 ग्राम मेथेन (2 मोल) के पूर्ण दहन से कितनी ऊष्मा प्राप्त होगी?", "options": ["87.8 kJ", "43.9 kJ", "175.6 kJ", "263.4 kJ"], "correct": 2, "exp": "CH₄ का मोलर द्रव्यमान = 12 + 4 = 16 g। अतः 32 g = 2 मोल। 2 मोल से 2 × 87.8 = 175.6 kJ ऊष्मा उत्सर्जित होगी।"}, {"id": 49, "cat": "enthalpy", "topic": "दहन की एन्थैल्पी (Tricky)", "q": "निम्नलिखित में से किस अभिक्रिया की ऊष्मा को 'दहन की एन्थैल्पी' नहीं कहा जा सकता?", "options": ["CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l)", "C(s) + O₂(g) → CO₂(g)", "2C(s) + 2O₂(g) → 2CO₂(g)", "CO(g) + ½O₂(g) → CO₂(g)"], "correct": 2, "exp": "दहन की एन्थैल्पी सदैव 1 मोल पदार्थ के दहन के लिए परिभाषित होती है। तीसरे समीकरण में 2 मोल कार्बन जल रहा है, इसलिए इसकी ऊष्मा दहन की एन्थैल्पी की दोगुनी होगी।"}, {"id": 50, "cat": "enthalpy", "topic": "दहन की एन्थैल्पी चिह्न", "q": "दहन की एन्थैल्पी (Enthalpy of Combustion) सदैव ऋणात्मक (-ve) क्यों होती है?", "options": ["क्योंकि सभी दहन अभिक्रियाएँ ऊष्माशोषी होती हैं", "क्योंकि सभी दहन अभिक्रियाओं में ऊष्मा उत्सर्जित होती है (ऊष्माक्षेपी)", "क्योंकि इसमें ऑक्सीजन अवशोषित होती है", "क्योंकि ताप घट जाता है"], "correct": 1, "exp": "किसी पदार्थ को ऑक्सीजन में जलाने (दहन) पर सदैव ऊष्मा मुक्त होती है, इसलिए ΔHc सदैव ऋणात्मक होता है।"}, {"id": 51, "cat": "enthalpy", "topic": "हाइड्रोजनीकरण की एन्थैल्पी", "q": "असंतृप्त हाइड्रोकार्बन के 1 मोल को हाइड्रोजन गैस द्वारा संतृप्त हाइड्रोकार्बन में परिवर्तित करने पर जितनी ऊर्जा उत्सर्जित होती है, उसे क्या कहते हैं?", "options": ["दहन की एन्थैल्पी", "हाइड्रोजनीकरण की एन्थैल्पी (Enthalpy of Hydrogenation)", "उदासीनीकरण की एन्थैल्पी", "द्रवण की एन्थैल्पी"], "correct": 1, "exp": "असंतृप्त हाइड्रोकार्बन (जैसे एथीन) के 1 मोल में H₂ जोड़कर संतृप्त हाइड्रोकार्बन (एथेन) बनाने पर उत्सर्जित ऊष्मा को हाइड्रोजनीकरण की एन्थैल्पी कहते हैं।"}, {"id": 52, "cat": "enthalpy", "topic": "हाइड्रोजनीकरण (Numerical)", "q": "अभिक्रिया C₂H₄(g) + H₂(g) → C₂H₆(g) + 95.15 kJ में एथीन की हाइड्रोजनीकरण एन्थैल्पी (ΔH_H) कितनी है?", "options": ["+95.15 kJ", "-95.15 kJ", "-47.57 kJ", "+190.3 kJ"], "correct": 1, "exp": "इस अभिक्रिया में 95.15 kJ ऊष्मा उत्सर्जित होती है, इसलिए ΔH_H = -95.15 kJ होगा।"}, {"id": 53, "cat": "enthalpy", "topic": "हाइड्रोजनीकरण (Numerical)", "q": "यदि 1 मोल एथीन (C₂H₄) के हाइड्रोजनीकरण में 95.15 kJ ऊष्मा निकलती है, तो 14 ग्राम एथीन (0.5 मोल) के पूर्ण हाइड्रोजनीकरण में कितनी ऊष्मा निकलेगी?", "options": ["95.15 kJ", "47.575 kJ", "190.3 kJ", "23.78 kJ"], "correct": 1, "exp": "C₂H₄ का अणुभार = 24 + 4 = 28 g/mol। अतः 14 g = 0.5 मोल। 0.5 मोल से 95.15 × 0.5 = 47.575 kJ ऊष्मा उत्सर्जित होगी।"}, {"id": 54, "cat": "enthalpy", "topic": "उदासीनीकरण की एन्थैल्पी", "q": "तनु जलीय विलयन में 1 ग्राम तुल्यांक अम्ल को भस्म द्वारा पूर्णतः उदासीन बनाने में उत्पन्न ऊष्मा क्या कहलाती है?", "options": ["गठन की एन्थैल्पी", "उदासीनीकरण की एन्थैल्पी (Enthalpy of Neutralisation)", "ऊर्ध्वपातन की एन्थैल्पी", "वाष्पन की एन्थैल्पी"], "correct": 1, "exp": "1 ग्राम तुल्यांक अम्ल को भस्म द्वारा (या 1 ग्राम तुल्यांक भस्म को अम्ल द्वारा) तनु विलयन में पूर्णतः उदासीन करने पर उत्पन्न ऊष्मा उदासीनीकरण की एन्थैल्पी कहलाती है।"}, {"id": 55, "cat": "enthalpy", "topic": "उदासीनीकरण का मान", "q": "तनु जलीय विलयन में किसी भी प्रबल अम्ल (Strong Acid) और प्रबल भस्म (Strong Base) के उदासीनीकरण की एन्थैल्पी सदैव कितनी होती है?", "options": ["-92.05 kJ", "-57.1 kJ", "+57.1 kJ", "-6.0 kJ"], "correct": 1, "exp": "प्रबल अम्ल और प्रबल भस्म के उदासीनीकरण की एन्थैल्पी सदैव स्थिरांक (-57.1 kJ) होती है, जैसे HCl + NaOH → NaCl + H₂O + 57.1 kJ।"}, {"id": 56, "cat": "enthalpy", "topic": "उदासीनीकरण (Tricky)", "q": "HNO₃ + KOH → KNO₃ + H₂O अभिक्रिया में 1 ग्राम तुल्यांक उदासीनीकरण पर कितनी ऊष्मा उत्सर्जित होगी?", "options": ["57.1 kJ", "94.3 kJ", "40.79 kJ", "62.34 kJ"], "correct": 0, "exp": "HNO₃ एक प्रबल अम्ल है और KOH एक प्रबल भस्म है। सभी प्रबल अम्ल व प्रबल भस्म के उदासीनीकरण की एन्थैल्पी सदैव स्थिर (-57.1 kJ) रहती है।"}, {"id": 57, "cat": "enthalpy", "topic": "उदासीनीकरण (Numerical)", "q": "यदि 1 मोल HCl को 1 मोल NaOH से उदासीन करने पर 57.1 kJ ऊष्मा निकलती है, तो 0.5 मोल HCl को 0.5 मोल NaOH से उदासीन करने पर कितनी ऊष्मा निकलेगी?", "options": ["57.1 kJ", "28.55 kJ", "114.2 kJ", "14.27 kJ"], "correct": 1, "exp": "0.5 ग्राम तुल्यांक अम्ल व भस्म के उदासीनीकरण पर आधी ऊष्मा अर्थात् 57.1 × 0.5 = 28.55 kJ ऊष्मा उत्पन्न होगी।"}, {"id": 58, "cat": "enthalpy", "topic": "उदासीनीकरण (Tricky)", "q": "1 मोल H₂SO₄ को 2 मोल KOH के साथ तनु जलीय विलयन में मिलाने पर कितनी ऊष्मा उत्सर्जित होगी?", "options": ["57.1 kJ", "114.2 kJ", "28.55 kJ", "171.3 kJ"], "correct": 1, "exp": "1 मोल H₂SO₄ में 2 ग्राम तुल्यांक H⁺ होते हैं, जो 2 ग्राम तुल्यांक OH⁻ को उदासीन करके 2 × 57.1 = 114.2 kJ ऊष्मा मुक्त करेंगे।"}, {"id": 59, "cat": "enthalpy", "topic": "गठन की एन्थैल्पी", "q": "मानक अवस्था में किसी पदार्थ के 1 मोल का निर्माण उसके अवयवी तत्वों से होने पर जितनी ऊष्मा उत्सर्जित या अवशोषित होती है, उसे क्या कहते हैं?", "options": ["दहन की एन्थैल्पी", "गठन की एन्थैल्पी (Enthalpy of Formation)", "द्रवण की एन्थैल्पी", "हाइड्रोजनीकरण की एन्थैल्पी"], "correct": 1, "exp": "किसी पदार्थ के 1 मोल के अपने अवयवी तत्वों से मानक अवस्था में बनने पर होने वाला ऊष्मा परिवर्तन गठन की एन्थैल्पी कहलाता है।"}, {"id": 60, "cat": "enthalpy", "topic": "गठन की एन्थैल्पी (Numerical)", "q": "½H₂(g) + ½Cl₂(g) → HCl(g) + 92.05 kJ के अनुसार HCl गैस के गठन की एन्थैल्पी कितनी है?", "options": ["+92.05 kJ mol⁻¹", "-92.05 kJ mol⁻¹", "-184.10 kJ mol⁻¹", "+184.10 kJ mol⁻¹"], "correct": 1, "exp": "1 मोल HCl गैस बनने में 92.05 kJ ऊष्मा मुक्त होती है, इसलिए HCl के गठन की एन्थैल्पी -92.05 kJ mol⁻¹ है।"}, {"id": 61, "cat": "enthalpy", "topic": "गठन की एन्थैल्पी (Tricky)", "q": "यदि H₂(g) + Cl₂(g) → 2HCl(g) + 184.10 kJ लिखा जाए, तो -184.10 kJ को HCl के गठन की एन्थैल्पी क्यों नहीं माना जाता?", "options": ["क्योंकि यह ऊष्माशोषी अभिक्रिया है", "क्योंकि ऊष्मा की यह मात्रा 2 मोल HCl बनने के कारण उत्पन्न हुई है, जबकि गठन की एन्थैल्पी 1 मोल के लिए होती है", "क्योंकि Cl₂ गैस अवस्था में है", "क्योंकि अभिक्रिया उत्क्रमणीय है"], "correct": 1, "exp": "नोट्स के अनुसार -184.10 kJ को HCl के गठन की एन्थैल्पी नहीं कह सकते क्योंकि यह 2 मोल HCl बनने में निकली है; 1 मोल के लिए -92.05 kJ mol⁻¹ होगी।"}, {"id": 62, "cat": "enthalpy", "topic": "गठन की एन्थैल्पी पहचान", "q": "निम्नलिखित में से कौन-सा समीकरण H₂O(l) के गठन की एन्थैल्पी को सही रूप में प्रदर्शित करता है?", "options": ["2H₂(g) + O₂(g) → 2H₂O(l)", "H₂(g) + ½O₂(g) → H₂O(l)", "H⁺(aq) + OH⁻(aq) → H₂O(l)", "H₂O₂(l) → H₂O(l) + ½O₂(g)"], "correct": 1, "exp": "गठन की एन्थैल्पी में 1 मोल पदार्थ (H₂O) का निर्माण सीधे उसके अवयवी तत्वों (H₂ और O₂) से होना चाहिए, अतः H₂(g) + ½O₂(g) → H₂O(l) सही है।"}, {"id": 63, "cat": "enthalpy", "topic": "ऊर्ध्वपातन की एन्थैल्पी", "q": "किसी स्थिर ताप पर किसी ठोस पदार्थ के 1 मोल को उसके द्रवणांक (गलनांक) से नीचे सीधे वाष्प में परिवर्तित करने पर जितना ऊष्मा परिवर्तन होता है, उसे क्या कहते हैं?", "options": ["द्रवण की एन्थैल्पी", "वाष्पन की एन्थैल्पी", "ऊर्ध्वपातन की एन्थैल्पी (Enthalpy of Sublimation)", "दहन की एन्थैल्पी"], "correct": 2, "exp": "ठोस से सीधे गैस (वाष्प) में परिवर्तन ऊर्ध्वपातन कहलाता है और इस 1 मोल परिवर्तन की ऊष्मा ऊर्ध्वपातन की एन्थैल्पी कहलाती है।"}, {"id": 64, "cat": "enthalpy", "topic": "ऊर्ध्वपातन उदाहरण", "q": "ठोस आयोडीन के ऊर्ध्वपातन I₂(s) → I₂(g) के लिए ΔH का मान कितना होता है?", "options": ["-62.34 kJ", "+62.34 kJ", "+6.0 kJ", "+40.79 kJ"], "correct": 1, "exp": "नोट्स के अनुसार I₂(s) + 62.34 kJ → I₂(g), अर्थात् आयोडीन के ऊर्ध्वपातन की एन्थैल्पी ΔH = +62.34 kJ होती है।"}, {"id": 65, "cat": "enthalpy", "topic": "द्रवण की एन्थैल्पी", "q": "किसी ठोस पदार्थ के 1 मोल को उसके गलनांक पर द्रव में परिवर्तित करने के लिए आवश्यक ऊष्मा क्या कहलाती है?", "options": ["वाष्पन की एन्थैल्पी", "द्रवण की एन्थैल्पी (Enthalpy of Fusion)", "ऊर्ध्वपातन की एन्थैल्पी", "उदासीनीकरण की एन्थैल्पी"], "correct": 1, "exp": "1 मोल ठोस को द्रव में बदलने के लिए आवश्यक ऊष्मा को द्रवण की एन्थैल्पी या द्रवण की ऊष्मा कहते हैं।"}, {"id": 66, "cat": "enthalpy", "topic": "द्रवण की एन्थैल्पी (जल)", "q": "बर्फ के पिघलने H₂O(s) → H₂O(l) के लिए द्रवण की एन्थैल्पी (ΔH_f) का मान और चिह्न क्या होता है?", "options": ["-6.0 kJ mol⁻¹", "+6.0 kJ mol⁻¹", "+40.79 kJ mol⁻¹", "-40.79 kJ mol⁻¹"], "correct": 1, "exp": "ठोस के पिघलने की क्रिया ऊष्माशोषी होती है, इसलिए द्रवण की ऊष्मा सदैव धनात्मक होती है: H₂O(s) → H₂O(l), ΔH_f = +6.0 kJ mol⁻¹।"}, {"id": 67, "cat": "enthalpy", "topic": "वाष्पन की एन्थैल्पी", "q": "स्थिर दाब और स्थिर ताप पर किसी द्रव के 1 मोल के वाष्प में परिणत होने पर जितनी ऊष्मा का अवशोषण होता है, उसे क्या कहते हैं?", "options": ["द्रवण की एन्थैल्पी", "वाष्पन की एन्थैल्पी (Enthalpy of Vaporization)", "ऊर्ध्वपातन की एन्थैल्पी", "गठन की एन्थैल्पी"], "correct": 1, "exp": "1 मोल द्रव को स्थिर ताप व दाब पर वाष्प में बदलने के लिए अवशोषित ऊष्मा वाष्पन की एन्थैल्पी कहलाती है।"}, {"id": 68, "cat": "enthalpy", "topic": "वाष्पन की एन्थैल्पी (जल)", "q": "जल के वाष्पन H₂O(l) → H₂O(g) के लिए वाष्पन की एन्थैल्पी (ΔH_vap) का मान कितना होता है?", "options": ["+6.0 kJ mol⁻¹", "+40.79 kJ mol⁻¹", "-40.79 kJ mol⁻¹", "+62.34 kJ mol⁻¹"], "correct": 1, "exp": "नोट्स के अनुसार H₂O(l) → H₂O(g) के लिए ΔH_vap = +40.79 kJ mol⁻¹ होता है।"}, {"id": 69, "cat": "enthalpy", "topic": "संघनन एवं हिमीकरण", "q": "यदि जल के वाष्पन H₂O(l) → H₂O(g) के लिए ΔH = +40.79 kJ/mol है, तो 1 मोल भाप के संघनित होकर जल बनने H₂O(g) → H₂O(l) में ΔH क्या होगा?", "options": ["+40.79 kJ/mol", "-40.79 kJ/mol", "+6.0 kJ/mol", "-6.0 kJ/mol"], "correct": 1, "exp": "अभिक्रिया की दिशा उलटने पर ΔH का चिह्न बदल जाता है, इसलिए संघनन में 40.79 kJ/mol ऊष्मा उत्सर्जित होगी (ΔH = -40.79 kJ/mol)।"}, {"id": 70, "cat": "enthalpy", "topic": "बर्फ जमना (Freezing)", "q": "यदि 1 मोल बर्फ के पिघलने में 6.0 kJ ऊष्मा अवशोषित होती है, तो 36 ग्राम जल (2 मोल) के जमकर बर्फ बनने पर कितनी ऊष्मा मुक्त होगी?", "options": ["6.0 kJ", "12.0 kJ", "3.0 kJ", "18.0 kJ"], "correct": 1, "exp": "H₂O का मोलर द्रव्यमान = 18 g/mol। अतः 36 g = 2 मोल। जमने पर 2 × 6.0 = 12.0 kJ ऊष्मा मुक्त होगी।"}, {"id": 71, "cat": "enthalpy", "topic": "अवस्था परिवर्तन संबंध", "q": "किसी पदार्थ के लिए ऊर्ध्वपातन की एन्थैल्पी (ΔH_sub), द्रवण की एन्थैल्पी (ΔH_fus) तथा वाष्पन की एन्थैल्पी (ΔH_vap) में क्या संबंध होता है?", "options": ["ΔH_sub = ΔH_vap - ΔH_fus", "ΔH_sub = ΔH_fus + ΔH_vap", "ΔH_fus = ΔH_sub + ΔH_vap", "ΔH_sub = ΔH_fus × ΔH_vap"], "correct": 1, "exp": "हेस के नियम के अनुसार ठोस से सीधे गैस बनने की कुल ऊष्मा, ठोस से द्रव और फिर द्रव से गैस बनने की ऊष्माओं के योग के बराबर होती है।"}, {"id": 72, "cat": "enthalpy", "topic": "एन्थैल्पी प्रकार मिलान", "q": "निम्नलिखित में से किस अभिक्रिया में ΔH सदैव ऋणात्मक (-ve) होता है?", "options": ["द्रवण की एन्थैल्पी (Fusion)", "वाष्पन की एन्थैल्पी (Vaporization)", "ऊर्ध्वपातन की एन्थैल्पी (Sublimation)", "दहन एवं उदासीनीकरण की एन्थैल्पी"], "correct": 3, "exp": "द्रवण, वाष्पन और ऊर्ध्वपातन तीनों ऊष्माशोषी (+ve) प्रक्रम हैं, जबकि दहन और उदासीनीकरण दोनों ऊष्माक्षेपी (-ve) प्रक्रम हैं।"}, {"id": 73, "cat": "enthalpy", "topic": "मिश्रित आंकिक", "q": "यदि किसी ईंधन के 1 मोल के दहन से 500 kJ ऊष्मा निकलती है, तो 0.25 मोल ईंधन जलाने पर प्राप्त ऊष्मा से 0°C पर लगभग कितने मोल बर्फ पिघलाई जा सकती है? (बर्फ की ΔH_f = 6.0 kJ/mol)", "options": ["10.5 मोल", "20.83 मोल", "50 मोल", "4.16 मोल"], "correct": 1, "exp": "0.25 मोल ईंधन से प्राप्त ऊष्मा = 500 × 0.25 = 125 kJ। पिघलने वाले बर्फ के मोल = 125 / 6.0 = 20.83 मोल।"}, {"id": 74, "cat": "enthalpy", "topic": "ऊष्मा-रासायनिक गणना", "q": "दिया है: C₂H₄(g) + H₂(g) → C₂H₆(g), ΔH = -95.15 kJ। तो अभिक्रिया 2C₂H₆(g) → 2C₂H₄(g) + 2H₂(g) के लिए ΔH का मान क्या होगा?", "options": ["-190.30 kJ", "+190.30 kJ", "+95.15 kJ", "-95.15 kJ"], "correct": 1, "exp": "अभिक्रिया को उलटने पर चिह्न (+) हो जाएगा और 2 से गुणा करने पर मान दोगुना: 2 × (+95.15) = +190.30 kJ।"}, {"id": 75, "cat": "enthalpy", "topic": "गठन बनाम दहन", "q": "अभिक्रिया C(s) + O₂(g) → CO₂(g), ΔH = -94.3 kcal में -94.3 kcal को निम्नलिखित में से क्या कहा जा सकता है?", "options": ["केवल कार्बन की दहन की एन्थैल्पी", "केवल CO₂ के गठन की एन्थैल्पी", "कार्बन की दहन की एन्थैल्पी तथा CO₂ के गठन की एन्थैल्पी दोनों", "केवल उदासीनीकरण की एन्थैल्पी"], "correct": 2, "exp": "इसमें 1 मोल कार्बन का पूर्ण दहन हो रहा है (अतः दहन की एन्थैल्पी) और साथ ही 1 मोल CO₂ अपने अवयवी तत्वों से बन रही है (अतः CO₂ के गठन की एन्थैल्पी)।"}, {"id": 76, "cat": "enthalpy", "topic": "ऊष्माशोषी गठन", "q": "क्या किसी यौगिक के गठन की एन्थैल्पी (Enthalpy of Formation) धनात्मक (+ve) हो सकती है?", "options": ["नहीं, यह सदैव ऋणात्मक होती है", "हाँ, जैसे ½N₂(g) + ½O₂(g) → NO(g) के लिए ΔH_f = +90.35 kJ/mol", "केवल ठोस पदार्थों के लिए", "केवल दहन अभिक्रिया में"], "correct": 1, "exp": "गठन की एन्थैल्पी ऋणात्मक या धनात्मक दोनों हो सकती है। जैसे NO(g) के बनने में ऊष्मा अवशोषित होती है, इसलिए ΔH_f = +90.35 kJ/mol (+ve) है।"}, {"id": 77, "cat": "enthalpy", "topic": "भाप से जलन", "q": "100°C पर उबलते पानी की तुलना में 100°C की भाप त्वचा को अधिक गंभीर रूप से जलाती है, क्योंकि:", "options": ["भाप का ताप 100°C से अधिक होता है", "भाप के संघनित होने पर अतिरिक्त 40.79 kJ/mol (वाष्पन की गुप्त ऊष्मा) मुक्त होती है", "भाप की विशिष्ट ऊष्मा शून्य होती है", "भाप एक आदर्श गैस है"], "correct": 1, "exp": "100°C की भाप जब त्वचा पर जल में बदलती है, तो वह वाष्पन की एन्थैल्पी (40.79 kJ/mol) के बराबर अतिरिक्त ऊष्मा छोड़ती है।"}, {"id": 78, "cat": "enthalpy", "topic": "उदासीनीकरण का प्रकार", "q": "यदि अम्ल के 1 ग्राम तुल्यांक को भस्म से उदासीन करने के बजाय भस्म के 1 ग्राम तुल्यांक को अम्ल से उदासीन किया जाए, तो उदासीनीकरण की एन्थैल्पी पर क्या प्रभाव पड़ेगा?", "options": ["चिह्न धनात्मक हो जाएगा", "मान आधा हो जाएगा", "कोई परिवर्तन नहीं होगा, परिभाषा दोनों के लिए समान है", "ऊष्मा अवशोषित होगी"], "correct": 2, "exp": "परिभाषा के अनुसार 1 ग्राम तुल्यांक अम्ल को भस्म से या 1 ग्राम तुल्यांक भस्म को अम्ल से पूर्णतः उदासीन करने पर उत्पन्न ऊष्मा समान (-57.1 kJ) होती है।"}, {"id": 79, "cat": "enthalpy", "topic": "आयोडीन ऊर्ध्वपातन गणना", "q": "यदि 1 मोल ठोस आयोडीन (I₂) के ऊर्ध्वपातन में 62.34 kJ ऊष्मा अवशोषित होती है, तो 0.5 मोल गैसीय आयोडीन के सीधे ठोस में जमने पर क्या होगा?", "options": ["31.17 kJ ऊष्मा अवशोषित होगी", "31.17 kJ ऊष्मा उत्सर्जित होगी", "62.34 kJ ऊष्मा उत्सर्जित होगी", "कोई ऊष्मा परिवर्तन नहीं होगा"], "correct": 1, "exp": "उल्टी प्रक्रिया होने से ऊष्मा उत्सर्जित होगी और 0.5 मोल होने के कारण मान आधा (62.34 × 0.5 = 31.17 kJ) होगा।"}, {"id": 80, "cat": "enthalpy", "topic": "मानक अवस्थाएँ", "q": "अभिक्रिया की एन्थैल्पी की परिभाषा में 'मानक अवस्था' के अंतर्गत ताप का मान केल्विन में कितना लिया जाता है?", "options": ["273 K", "298 K (25°C)", "373 K", "300 K"], "correct": 1, "exp": "नोट्स के अनुसार मानक अवस्थाओं में ताप 25°C अर्थात् 298 K तथा दाब 1 atm लिया जाता है।"}, {"id": 81, "cat": "bond", "topic": "बंधन ऊर्जा परिभाषा", "q": "विलगित गैसीय परमाणुओं से 1 मोल सहसंयोजक बंधनों के बनने पर जो ऊर्जा मुक्त होती है, या गैसीय अणुओं के 1 मोल बंधनों को तोड़ने के लिए जो ऊर्जा आवश्यक होती है, उसे क्या कहते हैं?", "options": ["आयनन ऊर्जा", "बंधन या आबंध ऊर्जा (Bond Energy)", "सक्रियण ऊर्जा", "जालक ऊर्जा"], "correct": 1, "exp": "नोट्स के अनुसार 1 मोल बंधन बनने पर उत्सर्जित या 1 मोल बंधन तोड़ने के लिए आवश्यक ऊर्जा को बंधन ऊर्जा (Bond Energy) कहते हैं।"}, {"id": 82, "cat": "bond", "topic": "बंधन निर्माण एवं विखंडन", "q": "अभिक्रिया H₂(g) + 435.0 kJ → 2H(g) के आधार पर H-H बंधन के बारे में क्या सत्य है?", "options": ["H-H बंधन बनने पर 435 kJ ऊष्मा अवशोषित होती है", "1 मोल H-H बंधन तोड़ने के लिए 435.0 kJ ऊर्जा देनी पड़ती है (ऊष्माशोषी)", "H-H बंधन टूटने पर ऊष्मा निकलती है", "H-H की बंधन ऊर्जा शून्य है"], "correct": 1, "exp": "बंधन तोड़ने के लिए सदैव ऊर्जा देनी पड़ती है (ऊष्माशोषी), और दो H परमाणुओं से 1 मोल H₂ बनने पर उतनी ही (435.0 kJ) ऊर्जा उत्सर्जित होती है।"}, {"id": 83, "cat": "bond", "topic": "हाइड्रोजन हैलाइड क्रम", "q": "नोट्स की बंधन ऊर्जा सारणी के अनुसार H-Cl (431), H-Br (368), और H-I (297 kJ mol⁻¹) में तापीय स्थायित्व (Thermal Stability) का सही घटता क्रम क्या होगा?", "options": ["H-I > H-Br > H-Cl", "H-Cl > H-Br > H-I", "H-Br > H-Cl > H-I", "सभी समान रूप से स्थायी हैं"], "correct": 1, "exp": "जिस अणु की बंधन ऊर्जा जितनी अधिक होती है, उसका बंधन उतना ही मज़बूत और अणु उतना ही अधिक स्थायी होता है। अतः H-Cl (431) > H-Br (368) > H-I (297)।"}, {"id": 84, "cat": "bond", "topic": "हैलोजन बंधन ऊर्जा अपवाद", "q": "हैलोजन अणुओं की बंधन ऊर्जा (F-F = 159, Cl-Cl = 243, Br-Br = 193, I-I = 151 kJ mol⁻¹) में किस अणु की बंधन ऊर्जा सबसे अधिक है?", "options": ["F - F", "Cl - Cl", "Br - Br", "I - I"], "correct": 1, "exp": "सारणी के अनुसार Cl-Cl की बंधन ऊर्जा 243 kJ mol⁻¹ है जो सभी हैलोजन अणुओं में सर्वाधिक है।"}, {"id": 85, "cat": "bond", "topic": "हैलोजन सबसे कमजोर बंधन", "q": "सारणी के अनुसार F₂, Cl₂, Br₂ और I₂ में से किस अणु का बंधन सबसे कम ऊर्जा देने पर टूट जाएगा?", "options": ["F₂ (159 kJ/mol)", "Cl₂ (243 kJ/mol)", "Br₂ (193 kJ/mol)", "I₂ (151 kJ/mol)"], "correct": 3, "exp": "I-I की बंधन ऊर्जा सबसे कम (151 kJ mol⁻¹) है, इसलिए यह सबसे आसानी से टूट जाएगा।"}, {"id": 86, "cat": "bond", "topic": "कार्बन-कार्बन बंधन", "q": "नोट्स की सारणी में C-C, C=C, तथा C≡C की बंधन ऊर्जा क्रमशः कितनी दी गई है?", "options": ["836, 611, 347 kJ mol⁻¹", "347, 611, 836 kJ mol⁻¹", "414, 464, 494 kJ mol⁻¹", "347, 494, 945 kJ mol⁻¹"], "correct": 1, "exp": "सारणी के अनुसार एकल बंधन C-C = 347, द्विबंधन C=C = 611, तथा त्रिबंधन C≡C = 836 kJ mol⁻¹ होती है।"}, {"id": 87, "cat": "bond", "topic": "सर्वाधिक बंधन ऊर्जा", "q": "नोट्स में दी गई संपूर्ण बंधन ऊर्जा सारणी में किस बंधन की ऊर्जा सर्वाधिक (945 kJ mol⁻¹) है?", "options": ["C ≡ C", "O = O", "N ≡ N", "O - H"], "correct": 2, "exp": "नाइट्रोजन अणु के त्रिबंधन N≡N की बंधन ऊर्जा 945 kJ mol⁻¹ है, जो सारणी में सबसे अधिक है।"}, {"id": 88, "cat": "bond", "topic": "C-H और O-H बंधन", "q": "सारणी के अनुसार C-H और O-H बंधन की बंधन ऊर्जा क्रमशः कितनी होती है?", "options": ["464 और 414 kJ mol⁻¹", "414 और 464 kJ mol⁻¹", "435 और 494 kJ mol⁻¹", "347 और 611 kJ mol⁻¹"], "correct": 1, "exp": "सारणी के अनुसार C-H की बंधन ऊर्जा 414 kJ mol⁻¹ तथा O-H की बंधन ऊर्जा 464 kJ mol⁻¹ होती है।"}, {"id": 89, "cat": "bond", "topic": "बंधन ऊर्जा से ΔH सूत्र", "q": "बंधन ऊर्जा (Bond Energy) के आँकड़ों से किसी गैसीय अभिक्रिया की एन्थैल्पी (ΔH) ज्ञात करने का सही सूत्र क्या है?", "options": ["ΔH = उत्पादों की कुल बंधन ऊर्जा - अभिकारकों की कुल बंधन ऊर्जा", "ΔH = अभिकारकों की कुल बंधन ऊर्जा - उत्पादों की कुल बंधन ऊर्जा", "ΔH = अभिकारकों की बंधन ऊर्जा + उत्पादों की बंधन ऊर्जा", "ΔH = अभिकारकों की बंधन ऊर्जा / उत्पादों की बंधन ऊर्जा"], "correct": 1, "exp": "अभिक्रिया में पहले अभिकारकों के बंधन टूटते हैं (ऊर्जा अवशोषित, +) और फिर उत्पादों के बंधन बनते हैं (ऊर्जा मुक्त, -), अतः ΔH = ∑BE(Reactants) - ∑BE(Products)।"}, {"id": 90, "cat": "bond", "topic": "बंधन ऊर्जा (Numerical)", "q": "यदि H-H = 435 kJ/mol, Cl-Cl = 243 kJ/mol, और H-Cl = 431 kJ/mol है, तो अभिक्रिया H₂(g) + Cl₂(g) → 2HCl(g) के लिए ΔH कितना होगा?", "options": ["+184 kJ", "-184 kJ", "-247 kJ", "+247 kJ"], "correct": 1, "exp": "ΔH = (435 + 243) - 2(431) = 678 - 862 = -184 kJ।"}, {"id": 91, "cat": "bond", "topic": "बंधन ऊर्जा (Numerical)", "q": "पिछले प्रश्न के आँकड़ों से 1 मोल HCl(g) के निर्माण ½H₂(g) + ½Cl₂(g) → HCl(g) के लिए ΔH का मान कितना होगा?", "options": ["-184 kJ", "-92 kJ", "+92 kJ", "-368 kJ"], "correct": 1, "exp": "2 मोल HCl बनने में ΔH = -184 kJ है, इसलिए 1 मोल HCl के लिए ΔH = -184 / 2 = -92 kJ होगा।"}, {"id": 92, "cat": "bond", "topic": "बंधन ऊर्जा (Numerical)", "q": "H-H (435), Br-Br (193), और H-Br (368 kJ/mol) की बंधन ऊर्जा से अभिक्रिया H₂(g) + Br₂(g) → 2HBr(g) के लिए ΔH ज्ञात करें:", "options": ["-108 kJ", "+108 kJ", "-260 kJ", "+260 kJ"], "correct": 0, "exp": "ΔH = (435 + 193) - 2(368) = 628 - 736 = -108 kJ।"}, {"id": 93, "cat": "bond", "topic": "बंधन ऊर्जा (Numerical)", "q": "H-H (435), I-I (151), और H-I (297 kJ/mol) की बंधन ऊर्जा से अभिक्रिया H₂(g) + I₂(g) → 2HI(g) की एन्थैल्पी क्या होगी?", "options": ["+8 kJ", "-8 kJ", "-289 kJ", "+289 kJ"], "correct": 1, "exp": "ΔH = (435 + 151) - 2(297) = 586 - 594 = -8 kJ।"}, {"id": 94, "cat": "bond", "topic": "जल निर्माण (Numerical)", "q": "H-H = 435, O=O = 494, और O-H = 464 kJ/mol की बंधन ऊर्जा से अभिक्रिया 2H₂(g) + O₂(g) → 2H₂O(g) के लिए ΔH का मान ज्ञात करें:", "options": ["-492 kJ", "+492 kJ", "-928 kJ", "-246 kJ"], "correct": 0, "exp": "टूटे बंधन: 2(H-H) + 1(O=O) = 2(435) + 494 = 870 + 494 = 1364 kJ। बने बंधन: 2 H₂O अणुओं में 4(O-H) बंधन = 4 × 464 = 1856 kJ। ΔH = 1364 - 1856 = -492 kJ।"}, {"id": 95, "cat": "bond", "topic": "1 मोल जल निर्माण (Numerical)", "q": "H₂(g) + ½O₂(g) → H₂O(g) के लिए ΔH कितना होगा? [BE(H-H)=435, BE(O=O)=494, BE(O-H)=464 kJ/mol]", "options": ["-492 kJ", "-246 kJ", "+246 kJ", "-123 kJ"], "correct": 1, "exp": "ΔH = [435 + ½(494)] - 2(464) = (435 + 247) - 928 = 682 - 928 = -246 kJ।"}, {"id": 96, "cat": "bond", "topic": "मेथेन अणु ऊर्जा (Numerical)", "q": "1 मोल गैसीय मेथेन CH₄(g) को पूर्णतः गैसीय परमाणुओं C(g) + 4H(g) में तोड़ने के लिए कितनी ऊर्जा लगेगी? [BE(C-H) = 414 kJ/mol]", "options": ["414 kJ", "828 kJ", "1656 kJ", "1242 kJ"], "correct": 2, "exp": "CH₄ में 4 (C-H) बंधन होते हैं। अतः कुल आवश्यक ऊर्जा = 4 × 414 = 1656 kJ।"}, {"id": 97, "cat": "bond", "topic": "एथेन अणु ऊर्जा (Numerical)", "q": "1 मोल गैसीय एथेन (C₂H₆) में सभी बंधनों को तोड़ने के लिए कुल कितनी ऊर्जा आवश्यक होगी? [BE(C-C) = 347, BE(C-H) = 414 kJ/mol]", "options": ["761 kJ", "2831 kJ", "2484 kJ", "3178 kJ"], "correct": 1, "exp": "C₂H₆ में 1 (C-C) और 6 (C-H) बंधन होते हैं। कुल ऊर्जा = 347 + 6(414) = 347 + 2484 = 2831 kJ।"}, {"id": 98, "cat": "bond", "topic": "एथीन अणु ऊर्जा (Numerical)", "q": "1 मोल एथीन (CH₂=CH₂) को गैसीय परमाणुओं में तोड़ने के लिए कितनी ऊर्जा लगेगी? [BE(C=C) = 611, BE(C-H) = 414 kJ/mol]", "options": ["1025 kJ", "2267 kJ", "1656 kJ", "2681 kJ"], "correct": 1, "exp": "C₂H₄ में 1 (C=C) और 4 (C-H) बंधन होते हैं। कुल ऊर्जा = 611 + 4(414) = 611 + 1656 = 2267 kJ।"}, {"id": 99, "cat": "bond", "topic": "आबंध वियोजन क्रम", "q": "नोट्स की सारणी में दिए गए मानों (H-F, H-Cl = 431, H-Br = 368, H-I = 297 kJ/mol) के आधार पर किस अणु की अम्लीय प्रबलता जलीय विलयन में सबसे अधिक होगी (जो सबसे आसानी से H⁺ दे देगा)?", "options": ["H - Cl", "H - Br", "H - I", "सभी की अम्लीयता समान है"], "correct": 2, "exp": "H-I की बंधन ऊर्जा सबसे कम (297 kJ/mol) होने के कारण इसका बंधन सबसे आसानी से टूटकर H⁺ आयन मुक्त करता है, इसलिए H-I सबसे प्रबल अम्ल है।"}, {"id": 100, "cat": "bond", "topic": "एथाइन से एथीन (Numerical)", "q": "HC≡CH(g) + H₂(g) → CH₂=CH₂(g) के लिए सटीक ΔH क्या होगा? [BE(C≡C)=836, BE(C=C)=611, BE(C-H)=414, BE(H-H)=435 kJ/mol]", "options": ["-168 kJ", "+168 kJ", "-225 kJ", "+225 kJ"], "correct": 0, "exp": "टूटे: 1(C≡C) + 1(H-H) = 836 + 435 = 1271 kJ। बने: 1(C=C) + 2 नए (C-H) = 611 + 828 = 1439 kJ। ΔH = 1271 - 1439 = -168 kJ।"}, {"id": 101, "cat": "bond", "topic": "एथीन से एथेन (Numerical)", "q": "CH₂=CH₂(g) + H₂(g) → CH₃-CH₃(g) की ΔH ज्ञात करें: [BE(C=C)=611, BE(C-C)=347, BE(C-H)=414, BE(H-H)=435 kJ/mol]", "options": ["-129 kJ", "+129 kJ", "-264 kJ", "+264 kJ"], "correct": 0, "exp": "टूटे: 1(C=C) + 1(H-H) = 611 + 435 = 1046 kJ। बने: 1(C-C) + 2 नए (C-H) = 347 + 828 = 1175 kJ। ΔH = 1046 - 1175 = -129 kJ।"}, {"id": 102, "cat": "bond", "topic": "मेथेन क्लोरीनीकरण (Numerical)", "q": "अभिक्रिया CH₄(g) + Cl₂(g) → CH₃Cl(g) + HCl(g) के लिए ΔH क्या होगा? [BE(C-H)=414, BE(Cl-Cl)=243, BE(C-Cl)=330, BE(H-Cl)=431 kJ/mol]", "options": ["-104 kJ", "+104 kJ", "-208 kJ", "+208 kJ"], "correct": 0, "exp": "1(C-H) और 1(Cl-Cl) टूटे = 414 + 243 = 657 kJ। 1(C-Cl) और 1(H-Cl) बने = 330 + 431 = 761 kJ। ΔH = 657 - 761 = -104 kJ।"}, {"id": 103, "cat": "bond", "topic": "बंधन ऊर्जा इकाई", "q": "नोट्स में बंधन ऊर्जा (Bond Energy) को किस इकाई (Unit) में व्यक्त किया गया है?", "options": ["Joule", "kJ mol⁻¹ (किलोजूल प्रति मोल)", "Calorie", "atm L"], "correct": 1, "exp": "बंधन ऊर्जा 1 मोल बंधनों के लिए परिभाषित होती है, इसलिए इसकी इकाई kJ mol⁻¹ होती है।"}, {"id": 104, "cat": "bond", "topic": "द्वि-परमाणुक गैसीय अणु", "q": "H₂(g) की बंधन ऊर्जा और H(g) के गठन की एन्थैल्पी में क्या संबंध है?", "options": ["H(g) के गठन की एन्थैल्पी = H₂ की बंधन ऊर्जा की आधी (+217.5 kJ/mol)", "दोनों बराबर हैं", "H(g) के गठन की एन्थैल्पी ऋणात्मक होती है", "दोनों शून्य हैं"], "correct": 0, "exp": "H₂(g) → 2H(g) में 435 kJ लगती है (2 मोल H परमाणु बनते हैं), अतः 1 मोल H(g) के गठन में 435 / 2 = +217.5 kJ/mol ऊर्जा लगती है।"}, {"id": 105, "cat": "bond", "topic": "O=O बंधन ऊर्जा", "q": "सारणी के अनुसार ऑक्सीजन अणु (O=O) की बंधन ऊर्जा कितनी होती है?", "options": ["435 kJ mol⁻¹", "494 kJ mol⁻¹", "945 kJ mol⁻¹", "243 kJ mol⁻¹"], "correct": 1, "exp": "नोट्स की सारणी में O=O की बंधन ऊर्जा 494 kJ mol⁻¹ दी गई है।"}, {"id": 106, "cat": "entropy_prop", "topic": "स्वतः प्रवर्तित प्रक्रम", "q": "वह प्रक्रम जो बिना किसी बाहरी सहायता (External aid) के अपने आप घटित होता है, क्या कहलाता है?", "options": ["अस्वतः प्रक्रम", "स्वतः उत्प्रेरित या प्राकृतिक प्रक्रिया (Spontaneous Process)", "चक्रीय प्रक्रम", "समदाबी प्रक्रम"], "correct": 1, "exp": "नोट्स के अनुसार बिना किसी बाहरी सहायता के स्वतः होने वाली प्रक्रिया को स्वतः उत्प्रेरित या प्राकृतिक प्रक्रिया (Spontaneous process) कहते हैं।"}, {"id": 107, "cat": "entropy_prop", "topic": "स्वतः प्रक्रम और ऊर्जा", "q": "सामान्यतः किसी स्वतः उत्प्रेरित या प्राकृतिक परिवर्तन में निकाय की आंतरिक ऊर्जा या एन्थैल्पी में क्या प्रवृत्ति होती है?", "options": ["बढ़ने की प्रवृत्ति", "घटने की प्रवृत्ति (न्यूनतम ऊर्जा प्राप्त करना)", "अनंत होने की प्रवृत्ति", "स्थिर रहने की प्रवृत्ति"], "correct": 1, "exp": "नोट्स के अनुसार स्वतः उत्प्रेरित परिवर्तन में सामान्यतः आंतरिक ऊर्जा या एन्थैल्पी घटती है, जिससे निकाय अधिक स्थायित्व प्राप्त करता है।"}, {"id": 108, "cat": "entropy_prop", "topic": "एन्ट्रॉपी की आवश्यकता", "q": "बर्फ का पिघलना और जल का वाष्पन दोनों ऊष्माशोषी (Endothermic, ΔH = +ve) प्रक्रियाएँ हैं, फिर भी ये स्वतः होती हैं। इस अपवाद की व्याख्या करने के लिए किस नए ऊष्मागतिकी कारक को प्रस्तुत किया गया?", "options": ["दाब (Pressure)", "एन्ट्रॉपी (Entropy, S)", "पृष्ठ तनाव (Surface Tension)", "श्यानता (Viscosity)"], "correct": 1, "exp": "ऊष्माशोषी होने के बावजूद बर्फ के पिघलने और जल के वाष्पन जैसी स्वतः प्रक्रियाओं की व्याख्या करने के लिए एन्ट्रॉपी (S) की अवधारणा दी गई।"}, {"id": 109, "cat": "entropy_prop", "topic": "एन्ट्रॉपी परिभाषा", "q": "एन्ट्रॉपी (Entropy) किसी पदार्थ या निकाय के किस गुण की जानकारी देती है?", "options": ["अणुओं के द्रव्यमान की", "पदार्थ के अणुओं की अव्यवस्था (Disorder / Randomness) की", "अणुओं के रंग की", "अणुओं की संयोजकता की"], "correct": 1, "exp": "एन्ट्रॉपी पदार्थ का एक विशिष्ट गुण है जो पदार्थ के अणुओं की अव्यवस्था (Randomness/Disorder) की जानकारी देती है।"}, {"id": 110, "cat": "entropy_prop", "topic": "एन्ट्रॉपी के गुण", "q": "एन्ट्रॉपी (S) के बारे में निम्नलिखित में से कौन-सा कथन पूर्णतः सत्य है?", "options": ["यह पथ फलन है और गहन गुण है", "यह अवस्था फलन (State Function) है और विस्तीर्ण गुण (Extensive Property) है", "यह अवस्था फलन है और गहन गुण है", "यह पथ फलन है और विस्तीर्ण गुण है"], "correct": 1, "exp": "नोट्स के अनुसार एन्ट्रॉपी एक अवस्था फलन (State function) है, इसका परिवर्तन ΔS से सूचित होता है, और यह एक विस्तीर्ण गुण (Extensive property) है।"}, {"id": 111, "cat": "entropy_prop", "topic": "एन्ट्रॉपी परिवर्तन (ΔS)", "q": "निम्नलिखित में से किस प्रक्रम में निकाय की अव्यवस्था अर्थात् एन्ट्रॉपी बढ़ती है (ΔS > 0)?", "options": ["जल का जमकर बर्फ बनना", "भाप का संघनित होकर जल बनना", "ठोस आयोडीन का ऊर्ध्वपातन होकर वाष्प बनना I₂(s) → I₂(g)", "गैस का संपीडित होकर द्रव बनना"], "correct": 2, "exp": "ठोस से सीधे गैस बनने पर अणुओं की अव्यवस्था (गतिशीलता) अत्यधिक बढ़ जाती है, इसलिए एन्ट्रॉपी बढ़ती है (ΔS = +ve)।"}, {"id": 112, "cat": "entropy_prop", "topic": "एन्ट्रॉपी घटने का उदाहरण", "q": "किस प्रक्रम में निकाय की एन्ट्रॉपी घटती है (ΔS ऋणात्मक होता है)?", "options": ["H₂O(s) → H₂O(l)", "H₂O(l) → H₂O(g)", "H₂O(g) → H₂O(l)", "I₂(s) → I₂(g)"], "correct": 2, "exp": "H₂O(g) → H₂O(l) में गैस (अधिक अव्यवस्था) से द्रव (कम अव्यवस्था) बन रहा है, इसलिए एन्ट्रॉपी घटती है।"}, {"id": 113, "cat": "entropy_prop", "topic": "अवस्थाओं की एन्ट्रॉपी", "q": "समान ताप पर किसी पदार्थ की ठोस, द्रव और गैस अवस्थाओं में एन्ट्रॉपी का सही घटता क्रम क्या होगा?", "options": ["ठोस > द्रव > गैस", "गैस > द्रव > ठोस", "द्रव > गैस > ठोस", "ठोस = द्रव = गैस"], "correct": 1, "exp": "गैस में अणु सबसे अधिक अव्यवस्थित होते हैं और ठोस में सबसे अधिक व्यवस्थित, इसलिए एन्ट्रॉपी: गैस > द्रव > ठोस।"}, {"id": 114, "cat": "entropy_prop", "topic": "विस्तीर्ण गुण परिभाषा", "q": "निकाय के वे गुण जो उसमें विद्यमान पदार्थ की मात्रा या परिमाण (Quantity) पर निर्भर करते हैं, क्या कहलाते हैं?", "options": ["गहन गुण (Intensive Properties)", "विस्तीर्ण या व्यापक गुण (Extensive Properties)", "तापीय गुण", "रासायनिक गुण"], "correct": 1, "exp": "वे गुण जो पदार्थ के परिमाण (मात्रा) पर निर्भर करते हैं, विस्तीर्ण या व्यापक गुण (Extensive properties) कहलाते हैं।"}, {"id": 115, "cat": "entropy_prop", "topic": "गहन गुण परिभाषा", "q": "निकाय के वे गुण जो पदार्थ की मात्रा पर निर्भर न करके केवल पदार्थ की प्रकृति (Nature) पर निर्भर करते हैं, क्या कहलाते हैं?", "options": ["विस्तीर्ण गुण (Extensive Properties)", "गहन गुण (Intensive Properties)", "व्यापक गुण", "अवस्था परिवर्तन"], "correct": 1, "exp": "जो गुण पदार्थ की मात्रा पर निर्भर नहीं करते बल्कि पदार्थ की प्रकृति पर निर्भर करते हैं, उन्हें गहन गुण (Intensive properties) कहते हैं।"}, {"id": 116, "cat": "entropy_prop", "topic": "विस्तीर्ण गुण पहचान", "q": "निम्नलिखित में से कौन-सा विकल्प पूरी तरह विस्तीर्ण गुणों (Extensive Properties) का उदाहरण है?", "options": ["द्रव्यमान, आयतन, ऊर्जा, एन्थैल्पी, एन्ट्रॉपी", "ताप, दाब, घनत्व, क्वथनांक, हिमांक", "अपवर्तनांक, श्यानता, पृष्ठ तनाव, ताप", "घनत्व, आयतन, दाब, द्रव्यमान"], "correct": 0, "exp": "नोट्स के अनुसार द्रव्यमान, आयतन, ऊर्जा, एन्थैल्पी और एन्ट्रॉपी सभी विस्तीर्ण गुण (Extensive properties) हैं।"}, {"id": 117, "cat": "entropy_prop", "topic": "गहन गुण पहचान", "q": "निम्नलिखित में से कौन-सा समूह केवल गहन गुणों (Intensive Properties) को दर्शाता है?", "options": ["क्वथनांक, हिमांक, अपवर्तनांक, श्यानता, पृष्ठ तनाव", "द्रव्यमान, क्वथनांक, घनत्व, दाब", "एन्थैल्पी, ताप, पृष्ठ तनाव, आयतन", "एन्ट्रॉपी, हिमांक, श्यानता, ऊर्जा"], "correct": 0, "exp": "नोट्स के अनुसार क्वथनांक, हिमांक, अपवर्तनांक, ताप, श्यानता, पृष्ठ तनाव, घनत्व और दाब गहन गुण (Intensive properties) हैं।"}, {"id": 118, "cat": "entropy_prop", "topic": "गहन गुण ट्रिकी प्रश्न", "q": "एक काँच के गिलास में 100 mL शुद्ध जल है जिसका अपवर्तनांक 1.33 और पृष्ठ तनाव T है। यदि गिलास में 100 mL वही शुद्ध जल और मिला दिया जाए (कुल 200 mL), तो जल के अपवर्तनांक और पृष्ठ तनाव पर क्या प्रभाव पड़ेगा?", "options": ["दोनों दोगुने हो जाएँगे", "दोनों आधे हो जाएँगे", "दोनों अपरिवर्तित (समान) रहेंगे", "अपवर्तनांक बढ़ेगा, पृष्ठ तनाव घटेगा"], "correct": 2, "exp": "अपवर्तनांक और पृष्ठ तनाव दोनों गहन गुण (Intensive properties) हैं जो मात्रा बढ़ाने या घटाने पर नहीं बदलते।"}, {"id": 119, "cat": "entropy_prop", "topic": "विस्तीर्ण गुण ट्रिकी प्रश्न", "q": "यदि किसी गैस के मोलों की संख्या (मात्रा) को स्थिर ताप व दाब पर तीन गुना कर दिया जाए, तो गैस की एन्थैल्पी (H) और एन्ट्रॉपी (S) पर क्या प्रभाव पड़ेगा?", "options": ["दोनों अपरिवर्तित रहेंगी", "दोनों तीन गुनी हो जाएँगी", "एन्थैल्पी तीन गुनी होगी पर एन्ट्रॉपी समान रहेगी", "दोनों एक-तिहाई हो जाएँगी"], "correct": 1, "exp": "एन्थैल्पी और एन्ट्रॉपी दोनों विस्तीर्ण गुण (Extensive properties) हैं, इसलिए पदार्थ की मात्रा तीन गुना करने पर दोनों तीन गुनी हो जाएँगी।"}, {"id": 120, "cat": "entropy_prop", "topic": "घनत्व बनाम द्रव्यमान", "q": "एक लोहे के बड़े टुकड़े (द्रव्यमान 10 kg) को काटकर 1 kg का छोटा टुकड़ा अलग कर लिया गया। छोटे टुकड़े के लिए कौन-सा कथन सही है?", "options": ["द्रव्यमान और घनत्व दोनों कम हो गए", "द्रव्यमान कम हो गया (विस्तीर्ण गुण), पर घनत्व वही रहा (गहन गुण)", "द्रव्यमान वही रहा, घनत्व कम हो गया", "दोनों अपरिवर्तित रहे"], "correct": 1, "exp": "द्रव्यमान पदार्थ की मात्रा पर निर्भर करता है (विस्तीर्ण गुण), जबकि घनत्व पदार्थ की प्रकृति पर निर्भर करता है (गहन गुण)।"}, {"id": 121, "cat": "entropy_prop", "topic": "श्यानता और क्वथनांक", "q": "श्यानता (Viscosity) और क्वथनांक (Boiling Point) को गहन गुण (Intensive Property) क्यों माना जाता है?", "options": ["क्योंकि ये बर्तन के आकार पर निर्भर करते हैं", "क्योंकि ये पदार्थ की मात्रा पर निर्भर नहीं करते, चाहे 1 बूंद लें या 1 बाल्टी", "क्योंकि ये ऊष्माक्षेपी होते हैं", "क्योंकि इनका मान शून्य होता है"], "correct": 1, "exp": "1 बूंद पानी उबालें या 1 लीटर पानी, क्वथनांक 100°C ही रहता है; इसी प्रकार श्यानता भी मात्रा से स्वतंत्र होती है।"}, {"id": 122, "cat": "entropy_prop", "topic": "अवस्था फलन पहचान", "q": "नोट्स के आधार पर आंतरिक ऊर्जा (E) और एन्ट्रॉपी (S) में क्या समानता है?", "options": ["दोनों गहन गुण हैं", "दोनों अवस्था फलन (State Functions) तथा विस्तीर्ण गुण (Extensive Properties) हैं", "दोनों पथ फलन हैं", "दोनों सदैव शून्य रहते हैं"], "correct": 1, "exp": "आंतरिक ऊर्जा और एन्ट्रॉपी दोनों निकाय की अवस्था पर निर्भर करने वाले अवस्था फलन हैं और दोनों मात्रा पर निर्भर करने वाले विस्तीर्ण गुण हैं।"}, {"id": 123, "cat": "entropy_prop", "topic": "दो विस्तीर्ण गुणों का अनुपात", "q": "यदि किसी वस्तु की आंतरिक ऊर्जा (विस्तीर्ण गुण) को उसके द्रव्यमान (विस्तीर्ण गुण) से भाग दिया जाए, तो प्राप्त होने वाली 'विशिष्ट आंतरिक ऊर्जा' किस प्रकार का गुण होगी?", "options": ["विस्तीर्ण गुण", "गहन गुण (Intensive Property)", "पथ फलन", "इनमें से कोई नहीं"], "correct": 1, "exp": "दो विस्तीर्ण गुणों का अनुपात सदैव पदार्थ की मात्रा से स्वतंत्र होकर एक गहन गुण (Intensive property) बन जाता है।"}, {"id": 124, "cat": "entropy_prop", "topic": "हीमांक (Freezing Point)", "q": "किसी द्रव का हिमांक (Freezing Point) तथा दाब (Pressure) ऊष्मागतिकी गुणों के किस वर्ग में आते हैं?", "options": ["विस्तीर्ण गुण (Extensive)", "गहन गुण (Intensive)", "मोलर गुण", "अवस्था परिवर्तन"], "correct": 1, "exp": "नोट्स की सूची के अनुसार क्वथनांक, हिमांक, अपवर्तनांक, ताप, श्यानता, पृष्ठ तनाव, घनत्व और दाब सभी गहन गुण (Intensive properties) हैं।"}, {"id": 125, "cat": "entropy_prop", "topic": "अणुओं की अव्यवस्था", "q": "जब किसी ठोस क्रिस्टल को गर्म करके पिघलाया जाता है और फिर उबालकर गैस बनाया जाता है, तो अणुओं की अव्यवस्था और एन्ट्रॉपी पर क्या प्रभाव पड़ता है?", "options": ["लगातार घटती है", "लगातार बढ़ती है", "पहले घटती है फिर बढ़ती है", "स्थिर रहती है"], "correct": 1, "exp": "ठोस → द्रव → गैस जाने पर अणुओं के बीच बंधन टूटते हैं और गतिशीलता/अव्यवस्था बढ़ती है, जिससे एन्ट्रॉपी लगातार बढ़ती है।"}, {"id": 126, "cat": "entropy_prop", "topic": "समग्र रिवीजन (Match)", "q": "निम्नलिखित में से कौन-सा मिलान गलत है?", "options": ["द्रवण की एन्थैल्पी (बर्फ) → +6.0 kJ/mol", "वाष्पन की एन्थैल्पी (जल) → +40.79 kJ/mol", "ऊर्ध्वपातन की एन्थैल्पी (I₂) → +62.34 kJ", "उदासीनीकरण की एन्थैल्पी (HCl + NaOH) → +57.1 kJ"], "correct": 3, "exp": "उदासीनीकरण एक ऊष्माक्षेपी अभिक्रिया है जिसमें ऊष्मा उत्पन्न होती है, इसलिए ΔH = -57.1 kJ (ऋणात्मक) होता है, न कि +57.1 kJ।"}, {"id": 127, "cat": "entropy_prop", "topic": "समग्र रिवीजन (त्रुटि खोजें)", "q": "नीचे दिए गए कथनों में से असत्य (गलत) कथन की पहचान करें:", "options": ["ऊष्माक्षेपी अभिक्रिया के लिए ΔH ऋणात्मक होता है", "विलगित निकाय में ऊर्जा और द्रव्य दोनों का विनिमय नहीं होता", "समतापी प्रक्रम में dq = 0 होता है", "ताप का SI मात्रक केल्विन (K) है"], "correct": 2, "exp": "समतापी प्रक्रम में dT = 0 होता है, जबकि dq = 0 रुद्धोष्म प्रक्रम (Adiabatic process) में होता है।"}, {"id": 128, "cat": "entropy_prop", "topic": "समग्र रिवीजन (गणना)", "q": "एक निकाय 300 J ऊष्मा अवशोषित करता है, 100 J कार्य करता है, और इसके साथ ही इसमें 2 मोल बर्फ (ΔH_f = 6 kJ/mol) पिघलती है। केवल गैस वाले भाग की आंतरिक ऊर्जा में परिवर्तन (ΔE) कितना हुआ?", "options": ["+400 J", "+200 J", "-200 J", "+300 J"], "correct": 1, "exp": "गैस द्वारा अवशोषित ऊष्मा q = +300 J तथा गैस द्वारा कार्य w = -100 J ⇒ ΔE = 300 - 100 = +200 J।"}, {"id": 129, "cat": "entropy_prop", "topic": "समग्र रिवीजन (तुलना)", "q": "अभिक्रिया H₂(g) + Cl₂(g) → 2HCl(g) के लिए ΔH = -184.10 kJ है, और अभिक्रिया C₂H₄(g) + H₂(g) → C₂H₆(g) के लिए ΔH = -95.15 kJ है। दोनों में क्या समानता है?", "options": ["दोनों ऊष्माशोषी अभिक्रियाएँ हैं", "दोनों ऊष्माक्षेपी अभिक्रियाएँ हैं और दोनों में ΔH ऋणात्मक है", "दोनों में एन्ट्रॉपी समान रूप से बढ़ती है", "दोनों सम-आयतनिक हैं"], "correct": 1, "exp": "दोनों अभिक्रियाओं में ऊष्मा मुक्त हो रही है (ΔH = -ve), इसलिए दोनों ऊष्माक्षेपी (Exothermic) हैं।"}, {"id": 130, "cat": "entropy_prop", "topic": "अंतिम मास्टर प्रश्न", "q": "ऊष्मागतिकी के प्रथम नियम के अनुसार, यदि किसी विलगित निकाय (Isolated System) के अंदर कोई रासायनिक अभिक्रिया हो रही है (जहाँ q = 0 तथा w = 0 है), तो निकाय की आंतरिक ऊर्जा में परिवर्तन (ΔU) कितना होगा?", "options": ["धनात्मक (+ve)", "ऋणात्मक (-ve)", "शून्य (ΔU = 0, अर्थात् कुल ऊर्जा नियत रहेगी)", "अनंत"], "correct": 2, "exp": "प्रथम नियम ΔU = q + w में q = 0 और w = 0 रखने पर ΔU = 0 प्राप्त होता है—अर्थात् विलगित निकाय की कुल ऊर्जा सदैव नियत रहती है।"}];
+
+    const STORAGE_KEY = "thermo_130_master_v3";
+
+    let state = {
+      masteredIds: [],
+      wrongIds: [],
+      totalAttempts: 0,
+      correctAttempts: 0
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && Array.isArray(saved.masteredIds)) {
+        state = saved;
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    let currentMode = "all";
+    let queue = [];
+    let currentCard = null;
+    let answered = false;
+
+    function buildQueue(mode) {
+      if (mode === "wrong") {
+        const wrongQs = QUESTIONS.filter(q => state.wrongIds.includes(q.id));
+        return shuffleArray(wrongQs).map(q => ({ q, isRetry: true }));
+      }
+      if (["basic", "enthalpy", "bond", "entropy_prop"].includes(mode)) {
+        const filtered = QUESTIONS.filter(q => q.cat === mode);
+        return shuffleArray(filtered).map(q => ({
+          q,
+          isRetry: state.wrongIds.includes(q.id)
+        }));
+      }
+      return shuffleArray(QUESTIONS).map(q => ({
+        q,
+        isRetry: state.wrongIds.includes(q.id)
+      }));
+    }
+
+    function updateStats() {
+      document.getElementById("stat-mastered").textContent = `${state.masteredIds.length}/${QUESTIONS.length}`;
+      document.getElementById("stat-wrong").textContent = state.wrongIds.length;
+      document.getElementById("wrong-count-tab").textContent = state.wrongIds.length;
+      document.getElementById("stat-queue").textContent = queue.length + (currentCard && !answered ? 1 : 0);
+
+      const acc = state.totalAttempts === 0
+        ? 0
+        : Math.round((state.correctAttempts / state.totalAttempts) * 100);
+      document.getElementById("stat-acc").textContent = `${acc}%`;
+
+      const pct = Math.round((state.masteredIds.length / QUESTIONS.length) * 100);
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      const modes = ["all", "enthalpy", "bond", "entropy_prop", "basic", "wrong", "copy"];
+      modes.forEach(m => {
+        const el = document.getElementById(`tab-${m}`);
+        if (el) el.classList.toggle("active", m === mode);
+      });
+
+      if (mode === "copy") {
+        document.getElementById("mcq-section").style.display = "none";
+        document.getElementById("copy-section").style.display = "block";
+        renderCopyList("");
+        return;
+      }
+
+      document.getElementById("mcq-section").style.display = "block";
+      document.getElementById("copy-section").style.display = "none";
+      queue = buildQueue(mode);
+      nextQuestion();
+    }
+
+    function reshuffleCurrent() {
+      if (currentCard && !answered) {
+        queue.push(currentCard);
+      }
+      queue = shuffleArray(queue);
+      nextQuestion();
+    }
+
+    function resetAllProgress() {
+      state = {
+        masteredIds: [],
+        wrongIds: [],
+        totalAttempts: 0,
+        correctAttempts: 0
+      };
+      saveState();
+      switchMode(currentMode === "copy" ? "all" : currentMode);
+    }
+
+    function nextQuestion() {
+      answered = false;
+      if (queue.length === 0) {
+        currentCard = null;
+        renderComplete();
+        updateStats();
+        return;
+      }
+
+      currentCard = queue.shift();
+      const qObj = currentCard.q;
+
+      const indexedOpts = qObj.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === qObj.correct
+      }));
+      currentCard.shuffledOpts = shuffleArray(indexedOpts);
+
+      renderQuestion();
+      updateStats();
+    }
+
+    function renderQuestion() {
+      const container = document.getElementById("quiz-container");
+      const { q, isRetry, shuffledOpts } = currentCard;
+      const letters = ["A", "B", "C", "D"];
+
+      container.innerHTML = `
+        <div class="quiz-card">
+          <div class="q-meta">
+            <span>प्रश्न #${q.id} • बाकी: ${queue.length + 1}</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <span class="topic-pill">${q.topic}</span>
+              ${isRetry ? '<span class="retry-pill">↻ दुबारा अभ्यास</span>' : ''}
+            </div>
+          </div>
+          <div class="q-text">${q.q}</div>
+          <div class="options" id="options-list">
+            ${shuffledOpts.map((opt, idx) => `
+              <button class="opt-btn" onclick="selectOption(${idx})">
+                <span class="opt-letter">${letters[idx]}</span>
+                <span>${opt.text}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="explanation-box" id="exp-box">
+            <div class="exp-title" id="exp-title"></div>
+            <div class="exp-body" id="exp-body">${q.exp}</div>
+            <div class="requeue-note" id="requeue-note" style="display: none;">
+              यह सवाल फिर से कतार (Queue) में जोड़ दिया गया है — थोड़ी देर बाद Randomly दुबारा आएगा!
+            </div>
+          </div>
+          <div class="nav-row">
+            <button class="btn-sm" onclick="skipQuestion()">स्किप करें (बाद में हल करें)</button>
+            <button class="primary-btn" id="next-btn" onclick="nextQuestion()" disabled>अगला सवाल →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function skipQuestion() {
+      if (answered) {
+        nextQuestion();
+        return;
+      }
+      const insertPos = Math.min(queue.length, Math.floor(Math.random() * 6) + 2);
+      queue.splice(insertPos, 0, currentCard);
+      nextQuestion();
+    }
+
+    function selectOption(chosenIdx) {
+      if (answered) return;
+      answered = true;
+
+      const { q, shuffledOpts } = currentCard;
+      const buttons = document.querySelectorAll(".opt-btn");
+      const chosenOpt = shuffledOpts[chosenIdx];
+
+      state.totalAttempts += 1;
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (shuffledOpts[idx].isCorrect) {
+          btn.classList.add("correct");
+        } else if (idx === chosenIdx) {
+          btn.classList.add("wrong");
+        }
+      });
+
+      const expBox = document.getElementById("exp-box");
+      const expTitle = document.getElementById("exp-title");
+      const requeueNote = document.getElementById("requeue-note");
+
+      if (chosenOpt.isCorrect) {
+        state.correctAttempts += 1;
+        if (!state.masteredIds.includes(q.id)) {
+          state.masteredIds.push(q.id);
+        }
+        state.wrongIds = state.wrongIds.filter(id => id !== q.id);
+
+        expBox.classList.add("show", "is-correct");
+        expTitle.textContent = "सही जवाब! (Correct)";
+        requeueNote.style.display = "none";
+      } else {
+        if (!state.wrongIds.includes(q.id)) {
+          state.wrongIds.push(q.id);
+        }
+        state.masteredIds = state.masteredIds.filter(id => id !== q.id);
+
+        const insertPos = Math.min(
+          queue.length,
+          Math.floor(Math.random() * 5) + 1
+        );
+        queue.splice(insertPos, 0, { q, isRetry: true });
+
+        expBox.classList.add("show", "is-wrong");
+        expTitle.textContent = "गलत जवाब — नीचे व्याख्या देखें:";
+        requeueNote.style.display = "block";
+      }
+
+      saveState();
+      updateStats();
+      document.getElementById("next-btn").disabled = false;
+    }
+
+    function renderComplete() {
+      const container = document.getElementById("quiz-container");
+      const isWrongModeEmpty = currentMode === "wrong" && state.wrongIds.length === 0;
+
+      container.innerHTML = `
+        <div class="quiz-card summary-card">
+          <h2>${isWrongModeEmpty ? "शानदार! कोई भी गलत सवाल बाकी नहीं है" : "यह राउंड पूरा हो गया!"}</h2>
+          <p class="subtitle">
+            कुल सही (Mastered): <b>${state.masteredIds.length}/${QUESTIONS.length}</b> •
+            गलत बचे: <b>${state.wrongIds.length}</b>
+          </p>
+          <div class="summary-actions">
+            <button class="primary-btn" onclick="switchMode('all')">सभी 130 सवाल फिर से Randomly हल करें</button>
+            ${state.wrongIds.length > 0 ? `<button class="btn-sm" onclick="switchMode('wrong')">सिर्फ गलत सवाल (${state.wrongIds.length}) दुबारा हल करें</button>` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCopyList(query) {
+      const box = document.getElementById("copy-section");
+      const letters = ["A", "B", "C", "D"];
+      const qLower = (query || "").trim().toLowerCase();
+      const filtered = qLower
+        ? QUESTIONS.filter(item =>
+            item.q.toLowerCase().includes(qLower) ||
+            item.topic.toLowerCase().includes(qLower) ||
+            item.exp.toLowerCase().includes(qLower)
+          )
+        : QUESTIONS;
+
+      if (!document.getElementById("copy-list-wrapper")) {
+        box.innerHTML = `
+          <div class="toolbar">
+            <span style="font-size:0.84rem; color:var(--muted);">सभी 130 प्रश्न व उत्तर (सर्च करें या एक क्लिक में कॉपी करें)</span>
+            <button class="primary-btn" style="padding:8px 14px; font-size:0.84rem;" id="copy-all-btn" onclick="copyAllText()">सभी 130 सवाल कॉपी करें (Copy All)</button>
+          </div>
+          <input type="text" class="search-box" id="copy-search" placeholder="टॉपिक या शब्द खोजें (जैसे: दहन, बंधन, एन्ट्रॉपी, विस्तीर्ण, हेस)..." oninput="renderCopyList(this.value)" />
+          <div id="copy-list-wrapper"></div>
+        `;
+      }
+
+      const wrapper = document.getElementById("copy-list-wrapper");
+      wrapper.innerHTML = filtered.map(item => `
+        <div class="list-item">
+          <div class="list-q">प्र. ${item.id}. [${item.topic}] ${item.q}</div>
+          <div class="list-opts">
+            ${item.options.map((opt, idx) => `<div>(${letters[idx]}) ${opt}</div>`).join("")}
+          </div>
+          <div class="list-ans">
+            <b>सही उत्तर: (${letters[item.correct]}) ${item.options[item.correct]}</b><br>
+            <span style="color:#e5e7eb;">व्याख्या: ${item.exp}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function copyAllText() {
+      const letters = ["A", "B", "C", "D"];
+      const fullText = QUESTIONS.map(item => {
+        const opts = item.options.map((o, i) => `(${letters[i]}) ${o}`).join("\n");
+        return `प्र. ${item.id}. [${item.topic}] ${item.q}\n${opts}\nसही उत्तर: (${letters[item.correct]}) ${item.options[item.correct]}\nव्याख्या: ${item.exp}\n`;
+      }).join("\n----------------------------------------\n");
+
+      navigator.clipboard.writeText(fullText).then(() => {
+        const btn = document.getElementById("copy-all-btn");
+        btn.textContent = "सभी 130 सवाल कॉपी हो गए! ✓";
+        setTimeout(() => { btn.textContent = "सभी 130 सवाल कॉपी करें (Copy All)"; }, 2500);
+      });
+    }
+
+    switchMode("all");
+  </script>
+</body>
+</html>
